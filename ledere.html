@@ -6984,6 +6984,97 @@ html[data-font="nastaliq"]:not([data-theme="dark"]) .mstema button{
   font-size:.92rem !important;font-weight:650 !important;min-height:44px !important}
 
 /* =============================================================================
+   AIM-296 — Start corridor harden (audit: weakest after #507/#508).
+   Evidence @360: yellow title stub, teal wash current plate, soft .stuck pills,
+   inset teal ticks on Watch setup / search / markd. Kill sludge; hairline
+   composition; type carries the folder. Keep green stegreg. Never #379. B-049
+   langbtn/temabunn pills untouched.
+   ============================================================================= */
+/* Title — type only; no gold/teal stub. Opaque ink so sticky head
+   does not ghost #guide-lede through (transparent was the overlap). */
+.shell[data-view="start"] #vhead .vtx b::after{
+  display:none !important;content:none !important;width:0 !important;height:0 !important;
+  margin:0 !important;background:none !important}
+.shell[data-view="start"] #vhead{
+  background:var(--ink) !important;border-bottom:1px solid var(--rule) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html[data-theme="light"] .shell[data-view="start"] #vhead,
+html.fx .shell[data-view="start"] #vhead{
+  background:var(--ink) !important;border-bottom-color:var(--rule) !important}
+
+/* Current step — hairline, no pale teal wash / soft radius plate. */
+.shell[data-view="start"] #guide > li.current,
+html[data-theme="light"] .shell[data-view="start"] #guide > li.current,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li.current{
+  margin:0 0 6px !important;
+  padding:14px 2px 16px !important;padding-inline-start:3.1rem !important;
+  border:0 !important;border-radius:0 !important;
+  border-block:1px solid var(--rule) !important;
+  border-inline-start:0 !important;
+  background:transparent !important;box-shadow:none !important}
+.shell[data-view="start"] #s-guide,
+html[data-theme="light"] .shell[data-view="start"] #s-guide,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #s-guide{
+  background:transparent !important;box-shadow:none !important;
+  border-radius:0 !important;border-block:1px solid var(--rule) !important}
+
+/* Watch setup — square hairline door, no inset teal tick. */
+.shell[data-view="start"] .setupvids-tog,
+html[data-theme="light"] .shell[data-view="start"] .setupvids-tog{
+  border-radius:0 !important;border:1px solid var(--rule) !important;
+  background:transparent !important;box-shadow:none !important;color:var(--chalk) !important}
+.shell[data-view="start"] .setupvids-tog[aria-expanded="true"]{
+  background:color-mix(in srgb,var(--teal-live) 6%,transparent) !important;
+  box-shadow:none !important}
+
+/* Stuck help — pressable hairline row, not soft teal pill. */
+.shell[data-view="start"] #guide .stuck,
+.guide .stuck{
+  border-radius:0 !important;
+  border:0 !important;border-block:1px solid var(--rule) !important;
+  background:transparent !important;box-shadow:none !important;
+  color:var(--teal-ink,#0B8F84) !important;
+  text-decoration:none !important;padding-inline:2px !important;margin-inline:8px !important}
+:root[data-theme="dark"] .shell[data-view="start"] #guide .stuck,
+:root[data-theme="dark"] .guide .stuck{color:var(--teal-live) !important}
+.shell[data-view="start"] #guide .stuck:hover,
+.guide .stuck:hover,
+.shell[data-view="start"] #guide .stuck:focus-visible,
+.guide .stuck:focus-visible{
+  background:color-mix(in srgb,var(--teal-live) 6%,transparent) !important;
+  border-color:var(--rule) !important;text-decoration:underline !important}
+
+/* Mark done — square; pressed state without inset teal tick. */
+.shell[data-view="start"] #guide .markd[aria-pressed="true"]{
+  box-shadow:none !important;
+  border-color:color-mix(in srgb,var(--teal-live) 45%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--teal-live) 6%,transparent) !important}
+
+/* Tip / vnote — quiet footnote, not orange rail panel. */
+.shell[data-view="start"] #guide .vnote,
+.shell[data-view="start"] #guide ul.acts.vnote{
+  border-inline-start:0 !important;border-block:0 !important;
+  border-top:1px solid var(--rule) !important;
+  padding-inline:2px !important;margin-inline:8px !important;
+  background:transparent !important;box-shadow:none !important;
+  color:var(--chalk-dim) !important;font-weight:500 !important}
+
+/* Mast search + hub teal inset ticks — solid hairline only. */
+#q-open.sbtn,
+.mast .sbtn#q-open,
+.shell[data-view="start"] .nrall{
+  box-shadow:none !important;border-radius:0 !important;
+  border:1px solid var(--rule) !important;background:transparent !important}
+/* Home Element join — drop inset green tick (same sludge family). */
+#nn-eljoin .eljoin-home > a.slab.reg,
+#spon .eljoin-home > a.slab.reg,
+.eljoin.eljoin-home > a.slab.reg,
+#nn-eljoin .eljoin-home > a.slab.reg:hover,
+#spon .eljoin-home > a.slab.reg:hover,
+.eljoin.eljoin-home > a.slab.reg:hover{
+  box-shadow:none !important}
+
+/* =============================================================================
    AIM-272 — Leftovers after #482 Fresh drop + #483 full-audit.
    Light More sheet still mist/soft radius; Start askspon 999 pill vs green
    corridor; dead Home Fresh CSS. Prefs: green primary CTAs · no pill clusters ·
@@ -7377,10 +7468,10 @@ html[data-theme="light"] .shell[data-view="start"] #guide .stegreg.slab.reg,
 :root:not([data-theme="dark"]) .shell[data-view="start"] #guide .stegreg.slab.reg{
   background:#16C784 !important;color:#fff !important}
 
-/* Start mark-done — square hairline (was soft 12). */
+/* Start mark-done — square hairline (was soft 12). AIM-296: no inset teal tick. */
 .shell[data-view="start"] #guide .markd{
   border-radius:0 !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,var(--teal-live) 55%,transparent) !important}
+  box-shadow:none !important}
 
 /* FAQ secondary under Ask — hairline rows, no padded cards / width-stair tiers. */
 .shell[data-view="faq"] #s-help,
@@ -7548,12 +7639,12 @@ button.nshare:focus-visible{
 .shell[data-view="tools"] .oekt .bar b,
 .oekt .bar b{border-radius:0 !important}
 
-/* Mast search — square hairline (was soft 11 circle). */
+/* Mast search — square hairline (was soft 11 circle). AIM-296: no inset teal tick. */
 #q-open.sbtn,
 .mast .sbtn#q-open{
   border-radius:0 !important;border:1px solid var(--rule) !important;
   background:transparent !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,var(--teal-live) 55%,transparent) !important}
+  box-shadow:none !important}
 
 /* =============================================================================
    AIM-277 — Highest-value leftovers after #488.
@@ -7831,12 +7922,10 @@ html[data-theme="light"] .cslide,
 .shell[data-view="ib"] .pin::after{
   border-color:color-mix(in srgb,var(--teal-live,#15D8C4) 55%,transparent) !important}
 
-/* IB / Start notes — square hairline (beat #139 soft 12 !important). */
+/* IB / Start notes — square hairline (beat #139 soft 12 !important).
+   AIM-296: Start tips = quiet top rule only (no ember rail). IB keeps rail. */
 .shell[data-view="ib"] .vnote,
-.shell[data-view="ib"] .warn,
-.shell[data-view="start"] .vnote,
-.shell[data-view="start"] .warn,
-.shell[data-view="start"] #guide ul.acts.vnote{
+.shell[data-view="ib"] .warn{
   border-radius:0 !important;
   background:transparent !important;
   box-shadow:none !important;
@@ -7845,13 +7934,30 @@ html[data-theme="light"] .cslide,
   border-inline-start:2px solid var(--ember,#F5A524) !important;
   padding:12px 2px 12px 12px !important;
   margin:10px 0 0}
+.shell[data-view="start"] .vnote,
+.shell[data-view="start"] .warn,
+.shell[data-view="start"] #guide ul.acts.vnote{
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  border-block:0 !important;
+  border-top:1px solid var(--rule) !important;
+  border-inline-start:0 !important;
+  border-inline-end:0 !important;
+  padding:12px 2px !important;
+  margin:10px 8px 0 !important;
+  color:var(--chalk-dim) !important}
 html[dir="rtl"] .shell[data-view="ib"] .vnote,
-html[dir="rtl"] .shell[data-view="ib"] .warn,
-html[dir="rtl"] .shell[data-view="start"] .vnote,
-html[dir="rtl"] .shell[data-view="start"] .warn{
+html[dir="rtl"] .shell[data-view="ib"] .warn{
   padding:12px 12px 12px 2px !important;
   border-inline-start:0 !important;
   border-inline-end:2px solid var(--ember,#F5A524) !important}
+html[dir="rtl"] .shell[data-view="start"] .vnote,
+html[dir="rtl"] .shell[data-view="start"] .warn{
+  padding:12px 2px !important;
+  border-inline-start:0 !important;
+  border-inline-end:0 !important}
 .shell[data-view="ib"] .vnote::before,
 .shell[data-view="ib"] .warn::before,
 .shell[data-view="start"] .vnote::before,
