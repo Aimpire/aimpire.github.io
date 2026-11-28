@@ -110,24 +110,25 @@ if(!treg){s.media="all";return;}document.documentElement.setAttribute("data-skri
      AIM-226: soft light scroll comfort — less pure wash, chalk not near-black (migraine).
      AIM-240: light still glare-bright after 226 — deeper mist, clearer panel steps,
      marine jet so primary CTAs stop fighting the page. Nastaliq sizes = AIM-239. */
-  --ink:#D0DAE6;
-  --ink-deep:#DCE4EE;
-  --ink-raise:#E6EDF4;
-  --paper:#DCE4EE;
+  /* AIM-294 light soul: deeper mist, denser chalk — light was weak/messy (founder). */
+  --ink:#C2CEDC;
+  --ink-deep:#D4DEEA;
+  --ink-raise:#E9EEF5;
+  --paper:#D4DEEA;
   --gold:#A3159F;           /* FLATE: knapp, aktiv fane, marg - magenta 10:1 med hvit tekst */
-  --gold-soft:#0B7C72;      /* TEKSTaksent: dyp turkis, 5,1:1              */
+  --gold-soft:#0A6F66;      /* TEKSTaksent: dyp turkis, ≥5:1 on mist       */
   --gold-deep:#A3159F;
   --lime:#0F7A4A; --red:#C0392B;
-  --chalk:#24303C;          /* broedtekst: soft charcoal — comfortable on mist */
-  --chalk-dim:#556172;      /* guidetekst                                  */
-  --rule:#A7B5C8;
-  --edge-ui:#667284;
-  --ember:#C24F15;
+  --chalk:#15202B;          /* broedtekst: denser charcoal on mist         */
+  --chalk-dim:#3E4C5C;      /* guidetekst — was washed #556172             */
+  --rule:#7E91A8;
+  --edge-ui:#4A586A;
+  --ember:#B04512;
   --gold-metal:#FBE16B;     /* FLATE: markoerer og stegtall - merke-gult   */
   --on-gold:#14101C;        /* tekst PAA gult, samme i begge temaer: 15:1  */
-  --gold-ink:#7A5410;
-  --jet:#1F2A3C;            /* marine navy — not void-black on mist */
-  --jet-on:#F2F5F9;
+  --gold-ink:#6A4A0E;
+  --jet:#142033;            /* marine jet — solid light CTA                */
+  --jet-on:#F4F7FB;
   /* Design architecture (AIM-212): logo stops are first-class tokens.
      Brand gold = BRAND.md. --gold remains magenta FILL (legacy — do not rename here).
      Siblings rebase Home/Products/Academy onto these — never invent parallel hex. */
@@ -288,7 +289,8 @@ html[dir="rtl"] .skyline{transform:scaleX(-1)}
 .nt2 svg{opacity:.7}
 .nc .cu{fill:#16C784;stroke:#16C784}.nc .cd{fill:#EA3943;stroke:#EA3943}
 .nc rect{opacity:.10}.nc line{stroke-width:1;opacity:.12;vector-effect:non-scaling-stroke}
-.neon{opacity:.28}
+/* AIM-294: light neon was chart-wallpaper under every tab — keep atmosphere, kill sludge. */
+.neon{opacity:.09}
 :root[data-theme="dark"] .neon{opacity:.8}
 html[dir="rtl"] .neon{transform:scaleX(-1)}
 @keyframes neonpuls{0%,100%{opacity:.75}50%{opacity:1}}
@@ -6483,17 +6485,18 @@ html[dir="rtl"] .shell[data-view="start"] #guide ul.acts.vnote{
   background:color-mix(in srgb,var(--teal-live) 8%,transparent) !important;
   box-shadow:inset 0 -2px 0 0 var(--teal-live) !important;
   color:var(--chalk-dim) !important}
-/* Green primary CTAs stay (prefs / AIM-221) — square corridor, not soft mist. */
+/* Green primary CTAs stay (prefs / AIM-221) — square corridor, solid fill.
+   AIM-294: drop inset teal tick — it read as hairline sludge on light. */
 .shell[data-view="start"] #guide > li.current .stegreg.slab.reg,
 .shell[data-view="start"] #guide .stegreg.slab.reg{
   border-radius:0 !important;
   background:#16C784 !important;
   border:0 !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,#0E9A64 70%,#16C784) !important}
+  box-shadow:none !important}
 .shell[data-view="start"] #guide .joinbtn{
   border-radius:0 !important;
   background:#16C784 !important;color:#fff !important;border:0 !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,#0E9A64 70%,#16C784) !important}
+  box-shadow:none !important}
 
 /* =============================================================================
    AIM-271 — Full live-hub audit leftovers after #481 Start + #482 Fresh drop.
@@ -6676,19 +6679,188 @@ html[dir="rtl"] .shell[data-view="tools"] .warn{
   background:color-mix(in srgb,var(--teal-live) 8%,transparent) !important;
   box-shadow:inset 0 -2px 0 0 var(--teal-live) !important}
 
-/* AIM-292 — Products Sonic CTA: solid jet primary again.
-   Hairline/transparent left Open Sonic looking disabled vs Home Start here.
-   Keep square corridor corners; teal tick stays via .pcta::after. Never #379. */
-.shell[data-view="prod"] .pcta{
-  border-radius:0 !important;border:0 !important;
-  background:var(--cta-primary-bg) !important;color:var(--cta-primary-fg) !important;
-  box-shadow:var(--cta-shadow) !important}
-/* Risk line owns the 5% rule — hairline callout, not a second body paragraph. */
-.shell[data-view="prod"] .prisk{
-  margin-top:10px !important;padding:8px 0 8px 10px !important;
-  border-inline-start:2px solid #E8590C !important;max-width:42ch !important}
-:root[data-theme="dark"] .shell[data-view="prod"] .prisk{
-  border-inline-start-color:#F08A4B !important}
+/* =============================================================================
+   AIM-293 — Products/Sonic FULL redesign (founder reject #506 + light reject).
+   Kill: glass, chart wallpaper under text, gold title stub, teal CTA tick,
+   orange risk rail / second-panel. One calm composition, expensive type,
+   solid jet/teal CTA, risk as quiet footnote. Never #379. B-030.
+   AIM-294 — hub light soul rides the same pass (tokens + quieter neon above).
+   ============================================================================= */
+/* Hard-kill sky noise on Products — reading surface owns the page. */
+html:has(.shell[data-view="prod"]) .neon{
+  opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+html:has(.shell[data-view="prod"]) .neon .nt1,
+html:has(.shell[data-view="prod"]) .neon .nt2{animation:none !important}
+html:has(.shell[data-view="prod"]) .sky .orb,
+html:has(.shell[data-view="prod"]) .orb{opacity:.04 !important}
+html:has(.shell[data-view="prod"]) .skyline{opacity:0 !important;visibility:hidden !important}
+
+/* Title — type only; no yellow stub. */
+.prodview .vhead{margin:4px 0 18px !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important}
+.prodview .vhead::after{display:none !important;content:none !important}
+.prodview .vhead .vtx{gap:10px !important}
+.prodview .vhead .vtx b{
+  font:900 clamp(1.85rem,7.2vw,2.3rem)/1.06 "Archivo",var(--display) !important;
+  letter-spacing:-.035em !important;max-width:12ch !important;color:var(--chalk) !important}
+.prodview .vhead .vtx b::after{
+  display:none !important;content:none !important;width:0 !important;height:0 !important;
+  margin:0 !important;background:none !important;opacity:0 !important}
+.prodview .vhead .vtx span{
+  font:500 1.02rem/1.5 var(--face) !important;max-width:36ch !important;
+  color:var(--chalk-dim) !important}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .prodview .vhead .vtx b{
+    font-family:var(--face) !important;font-size:clamp(1.5rem,5.8vw,1.9rem) !important;
+    line-height:1.35 !important;max-width:none !important}
+
+/* Sonic stage — one hairline composition. No glass, no gold rails, no chart bleed. */
+.shell[data-view="prod"] .pgrid-corridor.pshelf{gap:0 !important;margin:0 0 4px !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{
+  margin:0 !important;
+  padding:22px 2px 20px !important;
+  border:0 !important;border-block:1px solid var(--rule) !important;
+  border-radius:0 !important;border-inline-start:0 !important;border-inline-end:0 !important;
+  padding-inline-start:2px !important;
+  background:var(--ink) !important;box-shadow:none !important;backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;overflow:visible !important;animation:none !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{
+  background:var(--ink) !important;box-shadow:none !important;
+  border-color:var(--rule) !important;border-inline-start:0 !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat::after,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep::after{
+  display:none !important;content:none !important;background:none !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .spark,
+.shell[data-view="prod"] .pcard .spark{display:none !important}
+
+/* Hierarchy inside Sonic — calm, expensive type. */
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pbody{gap:12px !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pt{
+  font:900 clamp(1.5rem,5.8vw,1.85rem)/1.08 "Archivo",var(--display) !important;
+  letter-spacing:-.03em !important;color:var(--chalk) !important}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="prod"] .pgrid-corridor.pshelf .pt{font-family:var(--face) !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
+  font:500 1.06rem/1.55 var(--face) !important;max-width:38ch !important;
+  color:var(--chalk) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{color:#EDEAF2 !important}
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{color:#15202B !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .plive{
+  border-radius:0 !important;padding:0 !important;gap:6px !important;
+  background:transparent !important;border:0 !important;
+  font:700 .68rem/1 "Archivo",var(--display) !important;letter-spacing:.1em !important;
+  text-transform:uppercase;color:var(--teal-ink) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .plive{color:var(--teal-live) !important}
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .plive{color:#0A6F66 !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .plive i{width:6px !important;height:6px !important;background:currentColor !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pfacts{margin:2px 0 0 !important;gap:0 !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pfacts .pf{
+  font:650 .86rem/1.45 var(--face) !important;color:var(--chalk-dim) !important;
+  padding:0 !important;border:0 !important;background:none !important}
+
+/* CTA — solid jet on light, solid go-green on dark. NO teal hairline tick. */
+.shell[data-view="prod"] .pcta,
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pcta{
+  display:flex !important;align-items:center;justify-content:center;
+  width:100% !important;max-width:100% !important;
+  min-height:52px !important;margin-top:16px !important;padding:14px 18px !important;
+  border:0 !important;border-radius:0 !important;outline:0 !important;
+  background:var(--jet) !important;color:var(--jet-on) !important;
+  font:800 1.04rem/1.15 "Archivo",var(--display) !important;letter-spacing:-.01em !important;
+  box-shadow:none !important;text-shadow:none !important;
+  text-decoration:none !important;position:relative;isolation:isolate}
+:root[data-theme="dark"] .shell[data-view="prod"] .pcta,
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pcta{
+  background:#16C784 !important;color:#fff !important;box-shadow:none !important}
+.shell[data-view="prod"] .pcta::before,
+.shell[data-view="prod"] .pcta::after,
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::after{
+  display:none !important;content:none !important;height:0 !important;width:0 !important;
+  opacity:0 !important;background:none !important;box-shadow:none !important}
+html[dir="rtl"] .shell[data-view="prod"] .pcta{font-family:var(--face) !important}
+
+/* Risk — quiet footnote. Not a second panel, not an orange double-rail. */
+.shell[data-view="prod"] .prisk,
+.shell[data-view="prod"] .pgrid-corridor.pshelf .prisk{
+  margin:14px 0 0 !important;padding:0 !important;
+  border:0 !important;border-inline-start:0 !important;border-inline-end:0 !important;
+  border-block:0 !important;background:none !important;box-shadow:none !important;
+  max-width:40ch !important;
+  font:500 .78rem/1.5 var(--face) !important;
+  color:var(--chalk-dim) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .prisk,
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .prisk{
+  color:color-mix(in srgb,var(--chalk-dim) 90%,#C9A27A) !important;
+  border:0 !important;border-inline-start:0 !important}
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .prisk,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .prisk,
+html[data-theme="light"] .shell[data-view="prod"] .prisk{
+  color:#4A586A !important;border:0 !important}
+
+/* Tools door — same calm hairline as Sonic. No glass card, no teal pill chevron. */
+.shell[data-view="prod"] .ptools-door,
+.prodview .ptools-door{
+  margin:6px 0 0 !important;padding:16px 2px !important;
+  border:0 !important;border-block:1px solid var(--rule) !important;border-radius:0 !important;
+  background:var(--ink) !important;box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+:root:not([data-theme="dark"]) .prodview .ptools-door,
+:root[data-theme="dark"] .prodview .ptools-door,
+html[data-theme="light"] .prodview .ptools-door{
+  background:var(--ink) !important;border-color:var(--rule) !important;box-shadow:none !important}
+.shell[data-view="prod"] .ptools-door .pdoor-go,
+.prodview .ptools-door .pdoor-go{
+  width:auto !important;height:auto !important;min-width:0 !important;padding:0 !important;
+  border:0 !important;border-radius:0 !important;
+  background:transparent !important;color:var(--chalk-dim) !important;
+  font:600 1.1rem/1 var(--display) !important;opacity:.75 !important}
+@media (max-width:360px){
+  .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{padding:18px 2px 16px !important}
+  .shell[data-view="prod"] .pcta{min-height:50px !important;font-size:1rem !important}
+}
+
+/* AIM-294 — light surface soul: opaque raised panels, denser hierarchy hub-wide. */
+:root:not([data-theme="dark"]) .sky .orb{opacity:.14}
+:root:not([data-theme="dark"]) .skyline{opacity:.22}
+/* Beat Home atmosphere boosts that left chart wallpaper under light hero text. */
+html:not([data-theme="dark"]):has(.shell[data-view="menu"]) .neon{opacity:.04 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="menu"]) .skyline{opacity:.18 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="menu"]) .sky .o1{opacity:.28 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="menu"]) .sky .o3{opacity:.2 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="learn"]) .neon,
+html:not([data-theme="dark"]):has(.shell[data-view="faq"]) .neon,
+html:not([data-theme="dark"]):has(.shell[data-view="tools"]) .neon,
+html:not([data-theme="dark"]):has(.shell[data-view="earn"]) .neon,
+html:not([data-theme="dark"]):has(.shell[data-view="ib"]) .neon,
+html:not([data-theme="dark"]):has(.shell[data-view="more"]) .neon{opacity:.04 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="learn"]) .skyline,
+html:not([data-theme="dark"]):has(.shell[data-view="faq"]) .skyline{opacity:.16 !important}
+:root:not([data-theme="dark"]) .shell .lede,
+:root:not([data-theme="dark"]) .shell .aca-lede,
+:root:not([data-theme="dark"]) .vhead .vtx span{
+  color:var(--chalk-dim) !important}
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .hero p,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .hero p#hsub{
+  color:#3E4C5C !important}
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .hero h1{
+  color:#15202B !important}
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li .body,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li p{
+  color:#24303C !important}
+/* Light primary CTAs — jet solid, no teal inset tick leftovers on hub doors. */
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #spon > .slab.reg{
+  background:var(--jet) !important;color:var(--jet-on) !important;
+  box-shadow:none !important}
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg::after,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #spon > .slab.reg::after{
+  display:none !important;content:none !important}
 
 /* Start non-current steps + store apps — square after AIM-268 current-only. */
 .shell[data-view="start"] #guide > li:not(.current){
@@ -6980,7 +7152,8 @@ html[dir="rtl"] .shell[data-view="ib"] #vhead .vtx b::after{margin-inline-start:
    IB→CopyX · outbound-hop funn:0 · never #379 · no YouTube.
    ============================================================================= */
 
-/* Home Start here — green square corridor (match askspon / stegreg). */
+/* Home Start here — solid button. AIM-294: kill inset teal tick (light was messy).
+   Light = jet; dark = go-green. No hairline under the fill. */
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat,
 .shell[data-view="menu"] #notice-none a.slab.reg#nn-chat{
   display:flex !important;align-items:center;justify-content:center;gap:8px;
@@ -6989,7 +7162,7 @@ html[dir="rtl"] .shell[data-view="ib"] #vhead .vtx b::after{margin-inline-start:
   border-radius:0 !important;border:0 !important;
   background:#16C784 !important;background-image:none !important;
   color:#fff !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,#0E9A64 70%,#16C784) !important;
+  box-shadow:none !important;
   transform:none !important;filter:none !important;overflow:visible}
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat::before,
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat::after{display:none !important;content:none !important}
@@ -7000,14 +7173,16 @@ html[dir="rtl"] .shell[data-view="ib"] #vhead .vtx b::after{margin-inline-start:
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat:hover,
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat:focus-visible{
   filter:brightness(1.06) !important;transform:none !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,#0E9A64 70%,#16C784) !important}
+  box-shadow:none !important}
 .shell[data-view="menu"] #notice-none .slab.reg#nn-chat:active{
   filter:brightness(.97) !important;transform:none !important}
 html[data-theme="light"] .shell[data-view="menu"] #notice-none .slab.reg#nn-chat,
-:root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg#nn-chat,
 :root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg#nn-chat{
-  background:#16C784 !important;color:#fff !important;
-  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,#0E9A64 70%,#16C784) !important}
+  background:var(--jet) !important;color:var(--jet-on) !important;
+  box-shadow:none !important}
+html[data-theme="light"] .shell[data-view="menu"] #notice-none .slab.reg#nn-chat .t,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg#nn-chat .t{
+  color:var(--jet-on) !important}
 html:is([data-font="nastaliq"],[data-font="naskh"]) .shell[data-view="menu"] #notice-none .slab.reg#nn-chat .t{
   font-family:var(--face) !important;font-weight:700 !important}
 
