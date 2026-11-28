@@ -7075,6 +7075,37 @@ html[data-theme="light"] .shell[data-view="start"] .setupvids-tog{
   box-shadow:none !important}
 
 /* =============================================================================
+   AIM-297 — Next weakest after #509 Start: Academy/Ask (+ folder) title stubs
+   and More/Home secondary doors still carrying gold stub + inset teal ticks.
+   Evidence @360: learn/faq b::after gold→green hair; .mstitle same; .keep-pill /
+   .nshare / #tour-igjen inset ticks. Kill stubs; hairline doors. Keep B-049
+   langbtn/temabunn pills · green primary stegreg · never #379.
+   ============================================================================= */
+/* Folder titles — type only (match Start AIM-296). */
+.shell[data-view="learn"] #vhead .vtx b::after,
+.shell[data-view="faq"] #vhead .vtx b::after,
+.shell[data-view="tools"] #vhead .vtx b::after,
+.shell[data-view="earn"] #vhead .vtx b::after,
+.prodview .vhead .vtx b::after,
+.mspanel .mstitle::after{
+  display:none !important;content:none !important;width:0 !important;height:0 !important;
+  margin:0 !important;background:none !important}
+
+/* Home / More secondary doors — square hairline, no inset teal tick. */
+.shell[data-view="menu"] .keep-pill,
+.shell[data-view="menu"] .keep-go,
+.shell[data-view="menu"] .keep-chrome,
+html[data-theme="light"] .shell[data-view="menu"] .keep-pill,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .keep-pill,
+.nshare,
+button.nshare,
+#tour-igjen{
+  box-shadow:none !important;
+  border-radius:0 !important;
+  border:1px solid var(--rule) !important;
+  background:transparent !important}
+
+/* =============================================================================
    AIM-272 — Leftovers after #482 Fresh drop + #483 full-audit.
    Light More sheet still mist/soft radius; Start askspon 999 pill vs green
    corridor; dead Home Fresh CSS. Prefs: green primary CTAs · no pill clusters ·
@@ -7169,7 +7200,7 @@ html[data-theme="light"] .askspon{
   border-radius:0 !important;border:1px solid var(--rule) !important;
   background:transparent !important;color:var(--chalk) !important;
   font:650 .88rem/1.25 var(--face) !important;
-  box-shadow:inset 0 -2px 0 0 var(--teal-live) !important}
+  box-shadow:none !important /* AIM-297: no inset teal tick */}
 .shell[data-view="menu"] .keep.open{
   margin:10px 0 6px;padding:12px 2px 14px !important;
   border:0 !important;border-block:1px solid var(--rule) !important;
@@ -7180,12 +7211,12 @@ html[data-theme="light"] .askspon{
 .shell[data-view="menu"] .keep-chrome{
   border-radius:0 !important;border:1px solid var(--rule) !important;
   background:transparent !important;color:var(--chalk) !important;
-  box-shadow:inset 0 -2px 0 0 var(--teal-live) !important}
+  box-shadow:none !important}
 html[data-theme="light"] .shell[data-view="menu"] .keep-pill,
 :root:not([data-theme="dark"]) .shell[data-view="menu"] .keep-pill,
 html[data-theme="light"] .shell[data-view="menu"] .keep.open,
 :root:not([data-theme="dark"]) .shell[data-view="menu"] .keep.open{
-  background:transparent !important;box-shadow:inset 0 -2px 0 0 var(--teal-live) !important}
+  background:transparent !important;box-shadow:none !important}
 html[data-theme="light"] .shell[data-view="menu"] .keep.open,
 :root:not([data-theme="dark"]) .shell[data-view="menu"] .keep.open{
   box-shadow:none !important}
@@ -7378,7 +7409,7 @@ html:is([data-font="nastaliq"],[data-font="naskh"]) .shell[data-view="menu"] #no
 #tour-igjen{
   border-radius:0 !important;border:1px solid var(--rule) !important;
   background:transparent !important;color:var(--chalk) !important;
-  box-shadow:inset 0 -2px 0 0 var(--teal-live) !important;
+  box-shadow:none !important; /* AIM-297 */
   min-height:40px;padding:10px 16px !important}
 #tour-igjen:hover,
 #tour-igjen:focus-visible{
@@ -7597,12 +7628,12 @@ html[data-theme="light"] #tour button.tneste,
 html:is([data-font="nastaliq"],[data-font="naskh"]) #tour button:not(.tdots button){
   font-family:var(--face) !important;font-weight:700 !important}
 
-/* Home news share — square hairline. */
+/* Home news share — square hairline. AIM-297: no inset teal tick. */
 .nshare,
 button.nshare{
   border-radius:0 !important;border:1px solid var(--rule) !important;
   background:transparent !important;color:var(--chalk) !important;
-  box-shadow:inset 0 -2px 0 0 var(--teal-live) !important}
+  box-shadow:none !important}
 .nshare:hover,
 .nshare:focus-visible,
 button.nshare:hover,
@@ -8384,8 +8415,9 @@ html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
   margin:0 0 10px;font:900 1.45rem/1.15 "Archivo",var(--display);font-stretch:88%;
   letter-spacing:-.02em;color:var(--chalk)}
 .mspanel .mstitle::after{
-  content:"";display:block;width:2.4rem;height:3px;margin-top:8px;border-radius:2px;
-  background:linear-gradient(90deg,var(--brand-gold),color-mix(in srgb,var(--teal-live) 45%,var(--brand-gold)))}
+  /* AIM-297: kill gold→teal title stub (type carries the folder). */
+  display:none !important;content:none !important;width:0 !important;height:0 !important;
+  margin:0 !important;background:none !important}
 html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"]) .mspanel .mstitle{
   font-family:var(--face);font-stretch:normal;font-size:1.25rem;line-height:1.4}
 html[dir="rtl"] .mspanel .mstitle::after{margin-inline-start:auto}
