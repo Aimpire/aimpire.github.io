@@ -6890,6 +6890,100 @@ html[data-theme="light"] .shell[data-view="learn"] .qz,
 }
 
 /* =============================================================================
+   AIM-295 — Nastaliq/UR light readability + pale Academy/Ask/More surfaces.
+   After #507 light soul: UR light still washed (thin Nastaliq on mist, pale
+   FAQ cards, More sheet paper wash). Dense ink on light for nastaliq only;
+   corridor FAQ; solid More panel; quieter neon under Academy/Ask. Never #379.
+   ============================================================================= */
+/* Nastaliq on light — denser chalk (strokes thin out on mist at 12.75 root). */
+html[data-font="nastaliq"]:not([data-theme="dark"]){
+  --chalk:#101820;
+  --chalk-dim:#2F3C4C;
+  --ink:#B7C4D4;
+  --ink-deep:#CDD7E4;
+  --ink-raise:#E2E8F0;
+  --paper:#CDD7E4;
+  --rule:#6F849B;
+}
+html[data-font="nastaliq"]:not([data-theme="dark"]) body{
+  font-size:1.06rem;line-height:1.68;font-weight:400;color:var(--chalk)}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .vhead .vtx b{
+  font-size:clamp(1.2rem,4.2vw,1.45rem) !important;line-height:1.45 !important;
+  font-weight:700 !important;color:var(--chalk) !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .vhead .vtx span{
+  font-size:.92rem !important;line-height:1.65 !important;color:var(--chalk-dim) !important}
+
+/* Academy — denser lesson rows on light Nastaliq. */
+html[data-font="nastaliq"]:not([data-theme="dark"]) #learn-list > details > summary{
+  padding:15px 2px 16px !important;gap:14px !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) #learn-list > details > summary,
+html[data-font="nastaliq"]:not([data-theme="dark"]) #learn-list > details > summary b,
+html[data-font="nastaliq"]:not([data-theme="dark"]) #learn-list > details > summary .t{
+  font-size:1.05rem !important;line-height:1.55 !important;font-weight:700 !important;
+  color:var(--chalk) !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) #learn-list > details > summary .sub{
+  font-size:.92rem !important;line-height:1.6 !important;color:var(--chalk-dim) !important;
+  max-width:42ch !important}
+:root:not([data-theme="dark"]) .shell[data-view="learn"] #learn-list > details,
+html[data-theme="light"] .shell[data-view="learn"] #learn-list > details{
+  background:transparent !important;box-shadow:none !important;
+  border-bottom-color:var(--rule) !important}
+html:not([data-theme="dark"]):has(.shell[data-view="learn"]) .neon{opacity:.02 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="learn"]) .skyline{opacity:.1 !important}
+
+/* Ask/FAQ — kill pale rounded cards; corridor hairline + denser Nastaliq. */
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa,
+html[data-theme="light"] .shell[data-view="faq"] .qa{
+  margin:0 !important;padding:0 !important;
+  border:0 !important;border-bottom:1px solid var(--rule) !important;
+  border-radius:0 !important;background:transparent !important;box-shadow:none !important}
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa:last-child{border-bottom:0 !important}
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa summary,
+html[data-theme="light"] .shell[data-view="faq"] .qa summary{
+  padding:14px 2px 14px !important;font-weight:650 !important;color:var(--chalk) !important;
+  line-height:1.5 !important;background:transparent !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .shell[data-view="faq"] .qa summary{
+  font-size:1.02rem !important;line-height:1.6 !important;font-weight:700 !important;
+  padding-block:16px !important}
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa p,
+html[data-theme="light"] .shell[data-view="faq"] .qa p{
+  padding:0 2px 14px !important;color:var(--chalk-dim) !important;line-height:1.55 !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .shell[data-view="faq"] .qa p{
+  font-size:.95rem !important;line-height:1.65 !important}
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .faqs,
+html[data-theme="light"] .shell[data-view="faq"] .faqs{
+  background:transparent !important;border:0 !important;border-bottom:1px solid var(--rule) !important;
+  border-radius:0 !important;box-shadow:none !important;padding:10px 2px !important;
+  color:var(--chalk) !important}
+html:not([data-theme="dark"]):has(.shell[data-view="faq"]) .neon{opacity:.02 !important}
+html:not([data-theme="dark"]):has(.shell[data-view="faq"]) .skyline{opacity:.1 !important}
+
+/* More sheet — solid raise, not washed paper; denser Nastaliq rows. */
+html[data-theme="light"] .mspanel,
+:root:not([data-theme="dark"]) .mspanel{
+  background:var(--ink-raise) !important;
+  border:1px solid var(--rule) !important;
+  border-radius:0 !important;
+  box-shadow:0 16px 36px -18px rgba(16,32,48,.28) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html[data-theme="light"] .sheet,
+:root:not([data-theme="dark"]) .sheet{
+  background:color-mix(in srgb,var(--ink) 92%,#8AA0B8) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .mslede,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .msb,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .msrow,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel button,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel a{
+  font-size:1rem !important;line-height:1.55 !important;color:var(--chalk) !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .d,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .s,
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mspanel .msub{
+  font-size:.9rem !important;line-height:1.6 !important;color:var(--chalk-dim) !important}
+html[data-font="nastaliq"]:not([data-theme="dark"]) .mstema button{
+  font-size:.92rem !important;font-weight:650 !important;min-height:44px !important}
+
+/* =============================================================================
    AIM-272 — Leftovers after #482 Fresh drop + #483 full-audit.
    Light More sheet still mist/soft radius; Start askspon 999 pill vs green
    corridor; dead Home Fresh CSS. Prefs: green primary CTAs · no pill clusters ·
@@ -6902,16 +6996,18 @@ html[data-theme="light"] .shell[data-view="learn"] .qz,
   background:var(--ink-raise,var(--ink)) !important;
   border:1px solid var(--rule) !important;
   box-shadow:0 14px 32px -16px rgba(6,10,24,.42) !important}
+/* AIM-295: solid raise on light (was washed paper + soft radius). */
 html[data-theme="light"] .mspanel,
 :root:not([data-theme="dark"]) .mspanel{
-  background:var(--paper,#DCE4EE) !important;
+  background:var(--ink-raise) !important;
   border:1px solid var(--rule) !important;
-  box-shadow:0 12px 28px -16px rgba(11,35,65,.16) !important}
+  border-radius:0 !important;
+  box-shadow:0 16px 36px -18px rgba(16,32,48,.28) !important}
 @media (max-width:390px){
-  .mspanel{border-radius:10px !important;padding:8px}
+  .mspanel{border-radius:0 !important;padding:8px}
 }
 @media (max-width:360px){
-  .mspanel{border-radius:8px !important;inset-inline:6px;padding:6px}
+  .mspanel{border-radius:0 !important;inset-inline:6px;padding:6px}
 }
 /* Theme segment — square hairline (never soft 999 / gradient pills). */
 .mstema{
