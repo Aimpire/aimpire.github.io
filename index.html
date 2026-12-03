@@ -9826,6 +9826,138 @@ html[data-theme="light"] .shell[data-view="menu"] .htree .hta[data-k="share"] .h
   color:var(--chalk) !important}
 :root[data-theme="dark"] .shell[data-view="menu"] .htree .htg{
   color:var(--chalk) !important}
+
+/* =============================================================================
+   AIM-306 — Earn/IB disclosure chips + Start eljoin store doors (after #515).
+   Leftover AIM-290b teal 28×28 +/+− on Invite/Earn (.ibmore/.shmore/.akk/.sosfelt)
+   and Start Element store doors (.eljoin .apps a) still teal-wash wallpaper.
+   Restyle to Adaptify chalk hairline (Ask language). Open disclosure = gold rail.
+   Green stegreg untouched. Never #379.
+   ============================================================================= */
+.ibmore > summary::after,
+#ibmore-in details.akk > summary::after,
+details.akk > summary::after,
+.sosfelt > summary::after,
+.shell[data-view="earn"] .ibmore > summary::after,
+.shell[data-view="earn"] .shmore > summary::after,
+.shell[data-view="ib"] .ibmore > summary::after,
+.shell[data-view="ib"] .shmore > summary::after,
+html[data-theme="light"] .ibmore > summary::after,
+html[data-theme="light"] details.akk > summary::after,
+html[data-theme="light"] .sosfelt > summary::after,
+html[data-theme="light"] .shell[data-view="earn"] .ibmore > summary::after,
+html[data-theme="light"] .shell[data-view="earn"] .shmore > summary::after,
+html[data-theme="light"] .shell[data-view="ib"] .ibmore > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1.05rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset !important}
+:root[data-theme="dark"] .ibmore > summary::after,
+:root[data-theme="dark"] #ibmore-in details.akk > summary::after,
+:root[data-theme="dark"] details.akk > summary::after,
+:root[data-theme="dark"] .sosfelt > summary::after,
+:root[data-theme="dark"] .shell[data-view="earn"] .ibmore > summary::after,
+:root[data-theme="dark"] .shell[data-view="earn"] .shmore > summary::after,
+:root[data-theme="dark"] .shell[data-view="ib"] .ibmore > summary::after,
+:root[data-theme="dark"] .shell[data-view="ib"] .shmore > summary::after,
+html[data-theme="dark"] .ibmore > summary::after,
+html[data-theme="dark"] details.akk > summary::after,
+html[data-theme="dark"] .shell[data-view="earn"] .shmore > summary::after,
+html[data-theme="dark"] .shell[data-view="ib"] .ibmore > summary::after{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none !important}
+.ibmore[open] > summary,
+.shell[data-view="earn"] .ibmore[open] > summary,
+.shell[data-view="earn"] .shmore[open] > summary,
+.shell[data-view="ib"] .ibmore[open] > summary,
+.shell[data-view="ib"] .shmore[open] > summary,
+details.akk[open] > summary,
+.sosfelt[open] > summary{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+:root[data-theme="dark"] .ibmore[open] > summary,
+:root[data-theme="dark"] .shell[data-view="earn"] .ibmore[open] > summary,
+:root[data-theme="dark"] .shell[data-view="earn"] .shmore[open] > summary,
+:root[data-theme="dark"] .shell[data-view="ib"] .ibmore[open] > summary,
+:root[data-theme="dark"] details.akk[open] > summary,
+:root[data-theme="dark"] .sosfelt[open] > summary{
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+html[dir="rtl"] .ibmore[open] > summary,
+html[dir="rtl"] .shell[data-view="earn"] .shmore[open] > summary,
+html[dir="rtl"] .shell[data-view="ib"] .ibmore[open] > summary,
+html[dir="rtl"] details.akk[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+html[dir="rtl"][data-theme="dark"] .ibmore[open] > summary,
+html[dir="rtl"][data-theme="dark"] .shell[data-view="ib"] .ibmore[open] > summary,
+html[dir="rtl"][data-theme="dark"] details.akk[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+.ibmore[open] > summary::after,
+#ibmore-in details.akk[open] > summary::after,
+details.akk[open] > summary::after,
+.sosfelt[open] > summary::after,
+.shell[data-view="earn"] .ibmore[open] > summary::after,
+.shell[data-view="earn"] .shmore[open] > summary::after,
+.shell[data-view="ib"] .ibmore[open] > summary::after,
+.shell[data-view="ib"] .shmore[open] > summary::after{
+  content:"\2212" !important;
+  color:var(--chalk) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 35%,transparent) inset !important}
+:root[data-theme="dark"] .ibmore[open] > summary::after,
+:root[data-theme="dark"] details.akk[open] > summary::after,
+:root[data-theme="dark"] .shell[data-view="earn"] .shmore[open] > summary::after,
+:root[data-theme="dark"] .shell[data-view="ib"] .ibmore[open] > summary::after{
+  box-shadow:none !important;
+  background:color-mix(in srgb,var(--brand-gold) 14%,var(--ink-raise)) !important}
+.ibmore > summary:hover,
+.ibmore > summary:focus-visible,
+#ibmore-in details.akk > summary:hover,
+details.akk > summary:hover,
+.sosfelt > summary:hover,
+.shell[data-view="earn"] .ibmore > summary:hover,
+.shell[data-view="earn"] .shmore > summary:hover,
+.shell[data-view="ib"] .ibmore > summary:hover,
+.shell[data-view="ib"] .shmore > summary:hover{
+  background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
+
+/* Start Element store doors — chalk hairline (not teal wash). */
+.shell[data-view="start"] #guide > li.current .eljoin .apps a,
+.shell[data-view="start"] #st-18 .eljoin .apps a,
+.shell[data-view="start"] .eljoin .apps a,
+.shell[data-view="start"] #s-community .eljoin .apps a,
+.shell[data-view="start"] #s-community #cm-go .apps a,
+html[data-theme="light"] .shell[data-view="start"] #guide > li.current .eljoin .apps a,
+html[data-theme="light"] .shell[data-view="start"] #st-18 .eljoin .apps a,
+html[data-theme="light"] .shell[data-view="start"] .eljoin .apps a,
+html[data-theme="light"] .shell[data-view="start"] #s-community .eljoin .apps a{
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset !important}
+:root[data-theme="dark"] .shell[data-view="start"] #guide > li.current .eljoin .apps a,
+:root[data-theme="dark"] .shell[data-view="start"] #st-18 .eljoin .apps a,
+:root[data-theme="dark"] .shell[data-view="start"] .eljoin .apps a,
+:root[data-theme="dark"] .shell[data-view="start"] #s-community .eljoin .apps a,
+html[data-theme="dark"] .shell[data-view="start"] .eljoin .apps a{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none !important}
+.shell[data-view="start"] #guide > li.current .eljoin .apps a:hover,
+.shell[data-view="start"] #guide > li.current .eljoin .apps a:focus-visible,
+.shell[data-view="start"] .eljoin .apps a:hover,
+.shell[data-view="start"] .eljoin .apps a:focus-visible,
+.shell[data-view="start"] #s-community .eljoin .apps a:hover{
+  background:color-mix(in srgb,var(--brand-gold) 8%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 40%,var(--rule)) !important;
+  color:var(--chalk) !important;
+  filter:none !important}
 </style>
 </head>
 <body>
