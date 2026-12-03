@@ -9364,6 +9364,200 @@ html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcar
 html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pd,
 :root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
   color:#101820 !important}
+
+/* =============================================================================
+   AIM-302 — Ask / More / Start craft pass (founder 3.12 continuous).
+   After Adaptify #511: kill teal-tick wallpaper on the weakest folders.
+   Keep AIM-290 28×28 discoverability chips — restyle to chalk hairline doors
+   (Adaptify sparse accent). Invite = gold rail (same language as Home Share).
+   Watch setup = quiet secondary. Green stegreg stays. Never #379.
+   ============================================================================= */
+
+/* Ask — chalk chip, not teal square on every row. */
+.shell[data-view="faq"] .qa > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1.05rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 45%,transparent) inset}
+:root[data-theme="dark"] .shell[data-view="faq"] .qa > summary::after{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none}
+.shell[data-view="faq"] .qa[open] > summary{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+:root[data-theme="dark"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+html[dir="rtl"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+html[dir="rtl"][data-theme="dark"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+.shell[data-view="faq"] .qa[open] > summary::after{
+  content:"\2212" !important;
+  color:var(--chalk) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important}
+.shell[data-view="faq"] .qa > summary:hover,
+.shell[data-view="faq"] .qa > summary:focus-visible{
+  background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
+html[data-theme="light"] .shell[data-view="faq"] #faq-q:focus,
+:root:not([data-theme="dark"]) .shell[data-view="faq"] #faq-q:focus{
+  border-bottom-color:color-mix(in srgb,var(--brand-gold-deep) 55%,var(--rule)) !important}
+.shell[data-view="faq"] #vhead .vtx b{
+  font-weight:800;letter-spacing:var(--title-track)}
+.shell[data-view="faq"] #vhead .vtx span{
+  max-width:var(--lede-max)}
+.shell[data-view="faq"] .qa > summary{
+  font-weight:750 !important;letter-spacing:var(--title-track) !important}
+.shell[data-view="faq"] .qa > p{
+  color:var(--chalk-dim) !important;max-width:var(--lede-max)}
+
+/* More — chalk door chips; Invite earns gold rail (Share language). */
+.mersheet .msb .msg,
+.msb .msg{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
+:root[data-theme="dark"] .mersheet .msb .msg,
+:root[data-theme="dark"] .msb .msg{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none}
+.mersheet .msb:hover .msg,
+.mersheet .msb:focus-visible .msg,
+.msb:hover .msg,
+.msb:focus-visible .msg{
+  background:color-mix(in srgb,var(--brand-gold) 8%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 40%,var(--rule)) !important;
+  color:var(--chalk) !important}
+.mersheet .msb[data-k="ib"],
+.msb[data-k="ib"]{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important;
+  border-bottom:1px solid color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 7%,var(--ink-raise)) !important;
+  box-shadow:var(--rail-gold) !important;
+  padding-inline-start:12px !important;
+  margin:6px 0 !important}
+:root[data-theme="dark"] .mersheet .msb[data-k="ib"],
+:root[data-theme="dark"] .msb[data-k="ib"]{
+  background:color-mix(in srgb,var(--brand-gold) 11%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 55%,var(--rule)) !important;
+  box-shadow:var(--rail-gold) !important}
+html[dir="rtl"] .mersheet .msb[data-k="ib"],
+html[dir="rtl"] .msb[data-k="ib"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold-deep) !important}
+html[dir="rtl"][data-theme="dark"] .mersheet .msb[data-k="ib"],
+html[dir="rtl"][data-theme="dark"] .msb[data-k="ib"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold) !important}
+.msb[data-k="ib"] .mst{font-weight:750;letter-spacing:var(--title-track)}
+.msb[data-k="ib"] .msg{
+  color:var(--chalk) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 48%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important}
+.mgruppe#mg-invite{color:var(--chalk-dim)}
+.mstitle{
+  letter-spacing:var(--title-track);font-weight:800}
+.mslede{max-width:var(--lede-max)}
+/* Theme segment — jet press, not teal underline wallpaper (B-049 pills stay on mast). */
+.mstema{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,transparent) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:var(--panel-shadow)}
+.mstema button[aria-pressed="true"]{
+  color:var(--jet-on) !important;
+  background:var(--jet) !important;
+  box-shadow:none !important}
+html[data-theme="light"] .mstema button[aria-pressed="true"]{
+  background:var(--jet) !important;color:var(--jet-on) !important}
+:root[data-theme="dark"] .mstema button[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--chalk) 92%,transparent) !important;
+  color:var(--ink) !important}
+.mspanel{
+  border-radius:0 !important;
+  padding:12px 12px 10px !important}
+html[data-theme="light"] .mspanel,
+:root:not([data-theme="dark"]) .mspanel{
+  background:var(--ink-raise) !important;
+  border-color:color-mix(in srgb,var(--rule) 78%,transparent) !important;
+  box-shadow:0 22px 48px -16px rgba(16,32,48,.28) !important}
+.msbg{background:rgba(16,32,48,.38)}
+:root[data-theme="dark"] .msbg{background:rgba(6,10,24,.55)}
+
+/* Start — quiet Watch door; risk keeps one intentional rail; green CTA stays. */
+html[data-theme="light"] .shell[data-view="start"] .setupvids-tog,
+:root:not([data-theme="dark"]) .shell[data-view="start"] .setupvids-tog,
+.shell[data-view="start"] .setupvids-tog{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,transparent) !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 .9rem/1.35 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 45%,transparent) inset;
+  letter-spacing:var(--title-track)}
+:root[data-theme="dark"] .shell[data-view="start"] .setupvids-tog{
+  background:color-mix(in srgb,var(--ink-raise) 90%,transparent) !important;
+  box-shadow:none}
+.shell[data-view="start"] .setupvids-tog::before{
+  border-color:transparent transparent transparent var(--chalk) !important}
+[dir=rtl] .shell[data-view="start"] .setupvids-tog::before{
+  border-color:transparent var(--chalk) transparent transparent !important}
+/* Risk note — one Adaptify accent rail (not wash wallpaper). */
+.shell[data-view="start"] .crisk,
+.shell[data-view="start"] .warn,
+.shell[data-view="start"] #s-guide .short .warn,
+.shell[data-view="start"] #guide-lede + .warn,
+.shell[data-view="start"] .risknote{
+  border-radius:0 !important}
+html[data-theme="light"] .shell[data-view="start"] #s-guide .warn,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #s-guide .warn,
+html[data-theme="light"] .shell[data-view="start"] .warn,
+:root:not([data-theme="dark"]) .shell[data-view="start"] .warn{
+  background:color-mix(in srgb,var(--teal-ink) 6%,var(--ink-raise)) !important;
+  border:1px solid color-mix(in srgb,var(--teal-ink) 28%,var(--rule)) !important;
+  border-inline-start:3px solid var(--teal-ink) !important;
+  box-shadow:none !important}
+/* Current step panel — Stripe raise, square. */
+html[data-theme="light"] .shell[data-view="start"] #guide > li.current,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li.current{
+  background:var(--ink-raise) !important;
+  border:1px solid color-mix(in srgb,var(--rule) 78%,transparent) !important;
+  border-radius:0 !important;
+  box-shadow:var(--panel-shadow) !important;
+  padding-inline:12px !important}
+.shell[data-view="start"] #vhead .vtx b{
+  font-weight:800;letter-spacing:var(--title-track)}
+.shell[data-view="start"] #vhead .vtx span,
+.shell[data-view="start"] #guide-lede{
+  max-width:var(--lede-max)}
+/* Start disclosures — chalk chips (same as Ask), not teal flood. */
+.shell[data-view="start"] .plfold > summary::after,
+.shell[data-view="start"] .start-more > summary::after,
+.plfold > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset}
+:root[data-theme="dark"] .shell[data-view="start"] .plfold > summary::after,
+:root[data-theme="dark"] .plfold > summary::after,
+:root[data-theme="dark"] .shell[data-view="start"] .start-more > summary::after{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none}
+.shell[data-view="start"] .plfold > summary:hover,
+.plfold > summary:hover,
+.shell[data-view="start"] .start-more > summary:hover{
+  background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
+/* Green stegreg / askspon untouched — growth path signal stays. */
 </style>
 </head>
 <body>
