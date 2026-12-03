@@ -9558,6 +9558,202 @@ html[data-theme="light"] .shell[data-view="start"] #guide > li.current,
 .shell[data-view="start"] .start-more > summary:hover{
   background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
 /* Green stegreg / askspon untouched — growth path signal stays. */
+
+/* =============================================================================
+   AIM-303 — Academy dictionary / Home Markets / Tools inners (continuous).
+   After #513: leftover AIM-290 teal chips on dictionary + Markets disclosure;
+   Tools jump/apps/pressed still teal-tick wallpaper. Restyle to chalk hairline
+   doors (Ask language). Keep 28×28 discoverability. Session color stays on
+   status rails/progress only — not chip wash. B-049 pills · green stegreg ·
+   never invent Silver/BTC · never #379.
+   ============================================================================= */
+
+/* Academy dictionary — chalk chip + gold open rail (Ask grammar). */
+#learn-list > details > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1.05rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 45%,transparent) inset}
+:root[data-theme="dark"] #learn-list > details > summary::after{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none}
+#learn-list > details[open]{
+  border-color:color-mix(in srgb,var(--rule) 88%,transparent) !important;
+  background:transparent !important}
+#learn-list > details[open] > summary{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+:root[data-theme="dark"] #learn-list > details[open] > summary{
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+html[dir="rtl"] #learn-list > details[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+html[dir="rtl"][data-theme="dark"] #learn-list > details[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+#learn-list > details[open] > summary::after{
+  content:"\2212" !important;
+  color:var(--chalk) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important}
+#learn-list > details > summary:hover,
+#learn-list > details > summary:focus-visible{
+  background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
+#s-learn > #t-learn{letter-spacing:var(--title-track);font-weight:750}
+#s-learn > #learn-lede{max-width:var(--lede-max)}
+
+/* Home Markets disclosure — chalk door, not teal square wallpaper. */
+.mk-box > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1.05rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 45%,transparent) inset}
+:root[data-theme="dark"] .mk-box > summary::after{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none}
+.mk-box[open] > summary{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+:root[data-theme="dark"] .mk-box[open] > summary{
+  box-shadow:inset 3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+html[dir="rtl"] .mk-box[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold-deep) 70%,transparent)}
+html[dir="rtl"][data-theme="dark"] .mk-box[open] > summary{
+  box-shadow:inset -3px 0 0 0 color-mix(in srgb,var(--brand-gold) 65%,transparent)}
+.mk-box[open] > summary::after{
+  content:"\2212" !important;
+  color:var(--chalk) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important}
+.mk-box > summary:hover,
+.mk-box > summary:focus-visible{
+  background:color-mix(in srgb,var(--ink-raise) 55%,transparent) !important}
+/* Markets session tiles — chalk hairline; keep --c only on progress rail. */
+.mkchips .chip,
+.mknow .chip{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 35%,transparent) inset;
+  opacity:1}
+.mknow .chip:not(.on){opacity:.72}
+:root[data-theme="dark"] .mkchips .chip,
+:root[data-theme="dark"] .mknow .chip{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  box-shadow:none}
+.mknow .chip.on{
+  border-color:color-mix(in srgb,var(--rule) 70%,var(--chalk)) !important;
+  box-shadow:inset 2px 0 0 0 var(--c)}
+html[dir="rtl"] .mknow .chip.on{
+  box-shadow:inset -2px 0 0 0 var(--c)}
+.mknow .chip .pgc{opacity:.9}
+.mk-box > summary{letter-spacing:var(--title-track)}
+
+/* Tools jump — jet press selected (theme-segment language), not teal underline. */
+.shell[data-view="tools"] .jump button,
+.shell[data-view="tools"] .topbar .jump button{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset !important;
+  color:var(--chalk) !important}
+:root[data-theme="dark"] .shell[data-view="tools"] .jump button,
+:root[data-theme="dark"] .shell[data-view="tools"] .topbar .jump button{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  box-shadow:none !important}
+.shell[data-view="tools"] .jump button[aria-selected="true"],
+.shell[data-view="tools"] .topbar .jump button[aria-selected="true"],
+html[data-theme="light"] .shell[data-view="tools"] .jump button[aria-selected="true"],
+html[data-theme="light"] .shell[data-view="tools"] .topbar .jump button[aria-selected="true"],
+:root:not([data-theme="dark"]) .shell[data-view="tools"] .jump button[aria-selected="true"],
+:root:not([data-theme="dark"]) .shell[data-view="tools"] .topbar .jump button[aria-selected="true"]{
+  border-color:transparent !important;
+  background:var(--jet) !important;
+  color:var(--jet-on) !important;
+  box-shadow:none !important}
+:root[data-theme="dark"] .shell[data-view="tools"] .jump button[aria-selected="true"],
+:root[data-theme="dark"] .shell[data-view="tools"] .topbar .jump button[aria-selected="true"],
+html[data-theme="dark"] .shell[data-view="tools"] .jump button[aria-selected="true"],
+html[data-theme="dark"] .shell[data-view="tools"] .topbar .jump button[aria-selected="true"]{
+  background:color-mix(in srgb,var(--chalk) 92%,transparent) !important;
+  color:var(--ink) !important;
+  border-color:transparent !important;
+  box-shadow:none !important}
+.shell[data-view="tools"] #topbar{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  box-shadow:var(--panel-shadow) !important}
+:root:not([data-theme="dark"]) .shell[data-view="tools"] #topbar{
+  background:var(--ink-raise) !important}
+.shell[data-view="tools"] #vhead .vtx b{
+  font-weight:800;letter-spacing:var(--title-track)}
+.shell[data-view="tools"] #vhead .vtx span{
+  max-width:var(--lede-max)}
+
+/* Tools Links & apps — chalk doors (not teal grammar wash). */
+.shell[data-view="tools"][data-tab="toolkit"] .apps a,
+.shell[data-view="tools"] #s-apps .apps a{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset !important;
+  color:var(--chalk) !important}
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="toolkit"] .apps a,
+:root[data-theme="dark"] .shell[data-view="tools"] #s-apps .apps a{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  box-shadow:none !important}
+html[data-theme="light"] .shell[data-view="tools"][data-tab="toolkit"] .apps a,
+html[data-theme="light"] .shell[data-view="tools"] #s-apps .apps a,
+:root:not([data-theme="dark"]) .shell[data-view="tools"][data-tab="toolkit"] .apps a,
+:root:not([data-theme="dark"]) .shell[data-view="tools"] #s-apps .apps a{
+  background:var(--ink-raise) !important}
+
+/* Tools Size/Journal segment press — jet bar (theme language), not teal underline. */
+.shell[data-view="tools"][data-tab="sizing"] .psinst button[aria-pressed="true"],
+.shell[data-view="tools"][data-tab="journal"] .psinst button[aria-pressed="true"],
+.shell[data-view="tools"][data-tab="sizing"] .cper button[aria-pressed="true"],
+.shell[data-view="tools"][data-tab="sizing"] .cpre button[aria-pressed="true"],
+.shell[data-view="tools"][data-tab="sizing"] .cseg button[aria-pressed="true"],
+html[data-theme="light"] .shell[data-view="tools"][data-tab="sizing"] .psinst button[aria-pressed="true"],
+html[data-theme="light"] .shell[data-view="tools"][data-tab="journal"] .psinst button[aria-pressed="true"],
+html[data-theme="light"] .shell[data-view="tools"][data-tab="sizing"] .cper button[aria-pressed="true"],
+html[data-theme="light"] .shell[data-view="tools"][data-tab="sizing"] .cpre button[aria-pressed="true"],
+html[data-theme="light"] .shell[data-view="tools"][data-tab="sizing"] .cseg button[aria-pressed="true"]{
+  color:var(--jet-on) !important;
+  background:var(--jet) !important;
+  box-shadow:none !important;
+  border-color:transparent !important}
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="sizing"] .psinst button[aria-pressed="true"],
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="journal"] .psinst button[aria-pressed="true"],
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="sizing"] .cper button[aria-pressed="true"],
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="sizing"] .cpre button[aria-pressed="true"],
+:root[data-theme="dark"] .shell[data-view="tools"][data-tab="sizing"] .cseg button[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--chalk) 92%,transparent) !important;
+  color:var(--ink) !important;
+  box-shadow:none !important}
+/* Size field focus — gold hairline, not teal tick. */
+.shell[data-view="tools"][data-tab="sizing"] .cinw:focus-within,
+html[data-theme="light"] .shell[data-view="tools"][data-tab="sizing"] .cinw:focus-within{
+  border-color:color-mix(in srgb,var(--brand-gold-deep) 55%,var(--rule)) !important;
+  box-shadow:inset 0 -2px 0 0 color-mix(in srgb,var(--brand-gold) 70%,transparent) !important}
+/* Selected jump icon — chalk, not teal tick. */
+.shell[data-view="tools"] .jump button[aria-selected="true"] .ti,
+.shell[data-view="tools"] .topbar .jump button[aria-selected="true"] .ti,
+html[data-theme="light"] .shell[data-view="tools"] .jump button[aria-selected="true"] .ti,
+html[data-theme="light"] .shell[data-view="tools"] .topbar .jump button[aria-selected="true"] .ti{
+  color:var(--jet-on) !important;opacity:1 !important}
+:root[data-theme="dark"] .shell[data-view="tools"] .jump button[aria-selected="true"] .ti,
+:root[data-theme="dark"] .shell[data-view="tools"] .topbar .jump button[aria-selected="true"] .ti{
+  color:var(--ink) !important}
+/* Hours now-line — no teal glow wallpaper. */
+.shell[data-view="tools"][data-tab="hours"] .ssbar .nowl{
+  box-shadow:none !important}
 </style>
 </head>
 <body>
