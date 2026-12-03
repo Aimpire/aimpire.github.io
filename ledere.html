@@ -6773,26 +6773,34 @@ html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
   font:650 .86rem/1.45 var(--face) !important;color:var(--chalk-dim) !important;
   padding:0 !important;border:0 !important;background:none !important}
 
-/* CTA — solid jet on light, solid go-green on dark. NO teal hairline tick. */
+/* CTA — jet primary both themes (AIM-310). Path green #16C784 stays Start/Element only. */
 .shell[data-view="prod"] .pcta,
 .shell[data-view="prod"] .pgrid-corridor.pshelf .pcta{
   display:flex !important;align-items:center;justify-content:center;
   width:100% !important;max-width:100% !important;
-  min-height:52px !important;margin-top:16px !important;padding:14px 18px !important;
-  border:0 !important;border-radius:0 !important;outline:0 !important;
-  background:var(--jet) !important;color:var(--jet-on) !important;
-  font:800 1.04rem/1.15 "Archivo",var(--display) !important;letter-spacing:-.01em !important;
-  box-shadow:none !important;text-shadow:none !important;
+  min-height:48px !important;margin-top:14px !important;padding:12px 16px !important;
+  border:0 !important;border-radius:var(--r-btn) !important;outline:0 !important;
+  background:var(--cta-primary-bg,var(--jet)) !important;color:var(--cta-primary-fg,var(--jet-on)) !important;
+  font:800 1rem/1.15 "Archivo",var(--display) !important;letter-spacing:-.01em !important;
+  box-shadow:var(--cta-shadow) !important;text-shadow:none !important;
   text-decoration:none !important;position:relative;isolation:isolate}
 :root[data-theme="dark"] .shell[data-view="prod"] .pcta,
 :root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pcta{
-  background:#16C784 !important;color:#fff !important;box-shadow:none !important}
+  background:var(--cta-primary-bg,var(--jet)) !important;color:var(--cta-primary-fg,var(--jet-on)) !important;
+  box-shadow:var(--cta-shadow) !important}
+/* Brand-gold tick under Products Open — not neon green, not rainbow. */
 .shell[data-view="prod"] .pcta::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::before{
+  display:none !important;content:none !important}
 .shell[data-view="prod"] .pcta::after,
-.shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::before,
 .shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::after{
-  display:none !important;content:none !important;height:0 !important;width:0 !important;
-  opacity:0 !important;background:none !important;box-shadow:none !important}
+  display:block !important;content:"" !important;
+  position:absolute;inset-inline:16px;bottom:8px;height:2px;width:auto !important;
+  border-radius:2px;opacity:.95 !important;
+  background:var(--brand-gold) !important;box-shadow:none !important}
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pcta::after,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .pcta::after{
+  background:var(--brand-gold-deep) !important}
 html[dir="rtl"] .shell[data-view="prod"] .pcta{font-family:var(--face) !important}
 
 /* Risk — quiet footnote. Not a second panel, not an orange double-rail. */
@@ -9958,6 +9966,162 @@ html[data-theme="dark"] .shell[data-view="start"] .eljoin .apps a{
   border-color:color-mix(in srgb,var(--brand-gold) 40%,var(--rule)) !important;
   color:var(--chalk) !important;
   filter:none !important}
+
+/* =============================================================================
+   AIM-310 — Products premium (Gold / Silver / BTC). Audit P0 + Nesté craft bar.
+   Kill neon #16C784 Open CTAs. Jet + brand-gold tick. Calm raised stages
+   (Nesté foyer hierarchy/air — not a Nesté clone). Gold featured; Silver/BTC
+   quieter. No fake stats. Path green = Start/Element only. Never #379.
+   ============================================================================= */
+/* Folder title — Nesté-like calm: bold chalk + thin gold hair. */
+.shell[data-view="prod"] .prodview .vhead,
+.prodview .vhead{
+  margin:8px 0 22px !important;padding:0 !important}
+.prodview .vhead .vtx b::after{
+  display:block !important;content:"" !important;
+  width:var(--folder-hair-w) !important;height:var(--folder-hair-h) !important;
+  margin-top:12px !important;border-radius:1px !important;
+  background:var(--brand-gold-deep) !important;opacity:.92 !important}
+:root[data-theme="dark"] .prodview .vhead .vtx b::after{
+  background:var(--brand-gold) !important;opacity:.95 !important}
+html[dir="rtl"] .prodview .vhead .vtx b::after{margin-inline-start:auto !important}
+.shell[data-view="prod"] .prodview .vhead .vtx span,
+.prodview .vhead .vtx span{
+  font:500 .98rem/1.55 var(--face) !important;max-width:34ch !important;
+  color:var(--chalk-dim) !important}
+:root[data-theme="dark"] .prodview .vhead .vtx span{color:#A8A2B2 !important}
+
+/* Shelf rhythm — soft raised stages with air (Nesté calm, hub Products identity).
+   Specificity beats AIM-293 `:root[data-theme] … pfeat { border-inline-start:0 }`. */
+.shell[data-view="prod"] .pgrid-corridor.pshelf{
+  gap:16px !important;margin:0 0 14px !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{
+  margin:0 !important;
+  padding:20px 16px 18px !important;
+  border:1px solid color-mix(in srgb,var(--rule) 82%,transparent) !important;
+  border-radius:var(--r-card) !important;
+  border-inline-start-width:1px !important;
+  border-inline-end-width:1px !important;
+  background:var(--ink-raise) !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  animation:none !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{
+  background:color-mix(in srgb,var(--ink-raise) 88%,#070B14) !important;
+  border-color:color-mix(in srgb,var(--rule) 70%,transparent) !important;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 3.5%,transparent) !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat::after,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep::before,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep::after{
+  display:none !important;content:none !important}
+
+/* Gold featured — soft gold wash + thin gold accent; siblings quieter, no loud rails. */
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat.pgold,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat.pgold,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat.pgold{
+  padding:24px 18px 20px !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 28%,var(--rule)) !important;
+  border-inline-start:2px solid var(--brand-gold) !important;
+  background:color-mix(in srgb,var(--brand-gold) 5%,var(--ink-raise)) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat.pgold{
+  background:color-mix(in srgb,var(--brand-gold) 7%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 22%,var(--rule)) !important;
+  border-inline-start-color:var(--brand-gold) !important;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--brand-gold) 10%,transparent) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat),
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat),
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat){
+  padding:16px 14px 16px !important;
+  border-inline-start-width:1px !important;
+  opacity:.96}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.psilver,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.psilver{
+  border-color:color-mix(in srgb,#9AA8B8 18%,var(--rule)) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pbtc,
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pbtc{
+  border-color:color-mix(in srgb,#E0A04A 16%,var(--rule)) !important}
+
+/* Hierarchy — Gold title weight; body muted like Nesté secondary; siblings quieter. */
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat .pt{
+  font-size:clamp(1.55rem,5.6vw,1.9rem) !important;font-weight:900 !important;
+  letter-spacing:-.032em !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat) .pt{
+  font-size:clamp(1.12rem,4vw,1.28rem) !important;font-weight:800 !important;
+  letter-spacing:-.02em !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
+  font:500 1rem/1.55 var(--face) !important;max-width:36ch !important;
+  color:var(--chalk-dim) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
+  color:#B8B2C0 !important}
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
+  color:#4A5564 !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat .pd{
+  font-size:1.04rem !important;line-height:1.58 !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat) .pd{
+  font-size:.94rem !important;line-height:1.48 !important;max-width:34ch !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pfacts .pf{
+  font:600 .82rem/1.45 var(--face) !important;color:var(--chalk-dim) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pfacts .pf{
+  color:#9A94A6 !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat) .pcta{
+  min-height:44px !important;margin-top:12px !important;padding:10px 14px !important;
+  font-size:.94rem !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat .pcta{
+  min-height:50px !important;margin-top:16px !important}
+
+/* Instrument micro-label (XAUUSD / XAGUSD / BTCUSD) — English fagterm. */
+.shell[data-view="prod"] .pgrid-corridor.pshelf .psym{
+  display:block;margin:0 0 4px;
+  font:700 .64rem/1 "Archivo",var(--display);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--chalk-dim)}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .psym{color:#8E879A}
+.shell[data-view="prod"] .pgrid-corridor.pshelf .pbody{gap:10px !important}
+.shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat .pbody{gap:12px !important}
+
+/* LIVE — quiet teal tick, Nesté active cue (not neon slab). */
+.shell[data-view="prod"] .pgrid-corridor.pshelf .plive{
+  font:700 .62rem/1 "Archivo",var(--display) !important;letter-spacing:.12em !important;
+  opacity:.92}
+:root[data-theme="dark"] .shell[data-view="prod"] .pgrid-corridor.pshelf .plive{
+  color:var(--teal-live) !important}
+
+/* Quiet path rail — type only. */
+.shell[data-view="prod"] .prodview .ppath,
+.prodview .ppath{
+  margin:0 0 16px !important;padding:0 0 12px !important;
+  border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent) !important;
+  font:650 .72rem/1.45 var(--face) !important;letter-spacing:.02em !important;
+  color:var(--chalk-dim) !important}
+
+/* Tools door — keep chalk hairline (#515); do not re-card. */
+.shell[data-view="prod"] .ptools-door,
+.prodview .ptools-door{
+  margin:12px 0 0 !important;padding:16px 2px !important;
+  border:0 !important;border-block:1px solid var(--rule) !important;
+  border-radius:0 !important;background:transparent !important;box-shadow:none !important}
+
+@media (max-width:360px){
+  .shell[data-view="prod"] .pgrid-corridor.pshelf{gap:14px !important}
+  .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat{padding:20px 14px 18px !important}
+  .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep:not(.pfeat){padding:14px 12px !important}
+  .shell[data-view="prod"] .pcta{min-height:46px !important;font-size:.96rem !important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep{
+    transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+  .shell[data-view="prod"] .pcta{transition:transform .15s ease,box-shadow .15s ease}
+  .shell[data-view="prod"] .pcta:active{transform:scale(.985)}
+}
+
 </style>
 </head>
 <body>
@@ -10393,6 +10557,6 @@ try{ if((navigator.hardwareConcurrency || 2) >= 4 && (!navigator.deviceMemory ||
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Aimpire" hidden><i class="tbprog" id="tbprog" aria-hidden="true"><b></b></i><div class="tbrow" id="tbrow"></div></nav>
 
-<script src="app-l.5320c727a7.js" defer></script>
+<script src="app-l.5894b36320.js" defer></script>
 </body>
 </html>
