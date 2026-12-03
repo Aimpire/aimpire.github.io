@@ -110,24 +110,26 @@ if(!treg){s.media="all";return;}document.documentElement.setAttribute("data-skri
      AIM-226: soft light scroll comfort — less pure wash, chalk not near-black (migraine).
      AIM-240: light still glare-bright after 226 — deeper mist, clearer panel steps,
      marine jet so primary CTAs stop fighting the page. Nastaliq sizes = AIM-239. */
-  /* AIM-294 light soul: deeper mist, denser chalk — light was weak/messy (founder). */
-  --ink:#C2CEDC;
-  --ink-deep:#D4DEEA;
-  --ink-raise:#E9EEF5;
-  --paper:#D4DEEA;
+  /* AIM-294 light soul: deeper mist, denser chalk — light was weak/messy (founder).
+     AIM-298 Adaptify craft: Stripe-calm paper ladder + Adaptify conveyance —
+     intentional atmosphere (not washed slate), clear panel steps, denser ink. */
+  --ink:#B4C2D2;
+  --ink-deep:#C9D5E4;
+  --ink-raise:#E2EAF2;
+  --paper:#C9D5E4;
   --gold:#A3159F;           /* FLATE: knapp, aktiv fane, marg - magenta 10:1 med hvit tekst */
   --gold-soft:#0A6F66;      /* TEKSTaksent: dyp turkis, ≥5:1 on mist       */
   --gold-deep:#A3159F;
   --lime:#0F7A4A; --red:#C0392B;
-  --chalk:#15202B;          /* broedtekst: denser charcoal on mist         */
-  --chalk-dim:#3E4C5C;      /* guidetekst — was washed #556172             */
-  --rule:#7E91A8;
-  --edge-ui:#4A586A;
+  --chalk:#101820;          /* broedtekst: Adaptify/Stripe charcoal on mist */
+  --chalk-dim:#3A4858;      /* guidetekst — quiet support, not washed gray  */
+  --rule:#8B9BB0;
+  --edge-ui:#445466;
   --ember:#B04512;
   --gold-metal:#FBE16B;     /* FLATE: markoerer og stegtall - merke-gult   */
   --on-gold:#14101C;        /* tekst PAA gult, samme i begge temaer: 15:1  */
   --gold-ink:#6A4A0E;
-  --jet:#142033;            /* marine jet — solid light CTA                */
+  --jet:#0E1A2C;            /* marine jet — solid light CTA                */
   --jet-on:#F4F7FB;
   /* Design architecture (AIM-212): logo stops are first-class tokens.
      Brand gold = BRAND.md. --gold remains magenta FILL (legacy — do not rename here).
@@ -138,6 +140,12 @@ if(!treg){s.media="all";return;}document.documentElement.setAttribute("data-skri
   --brand-gold-deep:#C99A2E;
   --teal-live:#15D8C4;
   --teal-ink:#0B8F84;
+  /* Composition rhythm (Adaptify section calm) — shared by folders. */
+  --sec-gap:clamp(18px,4.2vw,28px);
+  --lede-max:36ch;
+  --title-track:-.028em;
+  --panel-shadow:0 14px 28px -18px rgba(16,32,48,.22);
+  --rail-gold:inset 3px 0 0 0 var(--brand-gold-deep);
   --v1:var(--brand-blue); --v2:#0E8F86; --v3:#A3159F; --v4:#C99A00;
   --grad:linear-gradient(118deg,var(--brand-blue) 0%,var(--teal-live) 33%,var(--brand-magenta) 68%,var(--gold-metal) 100%);
   /* Samme familie, men uten de to trinnene som forsvinner paa hvitt:
@@ -200,6 +208,8 @@ if(!treg){s.media="all";return;}document.documentElement.setAttribute("data-skri
   --cta-shadow:0 12px 26px -16px rgba(21,216,196,.40);
   --cta-primary-bg:var(--jet);
   --cta-primary-fg:var(--jet-on);
+  --panel-shadow:0 18px 36px -18px rgba(0,0,0,.55);
+  --rail-gold:inset 3px 0 0 0 var(--brand-gold);
 }
 html[data-font="deva"]{ --face:"Noto Sans Devanagari","Montserrat",sans-serif }
 /* AIM-239: real Urdu = Nastaliq hub-wide (LAERDOM: Naskh reads as «Arabic»).
@@ -9122,6 +9132,238 @@ details.akk > summary:focus-visible,
 .mgruppe{letter-spacing:.03em;text-transform:uppercase;font-size:.72rem}
 html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"]) .mgruppe{
   text-transform:none;letter-spacing:0;font-size:.78rem}
+
+/* =============================================================================
+   AIM-298 — Adaptify craft elevate (founder 3.12).
+   Study: adaptify.no · stripe.com · linear.app.
+   Goal: light matches dark soul hub-wide — composition language, not teal-tick
+   whack-a-mole. Finish Home Share gold rail leftover; quiet atmosphere;
+   folder type rhythm; Products multi-strategy shell hooks (no invented numbers).
+   Keep: B-049 lang/tema pills · green stegreg · never #379.
+   ============================================================================= */
+
+/* Light atmosphere — directed wash (Adaptify accent sparingly), not chart sludge. */
+:root:not([data-theme="dark"]) .sky .o1{
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-blue) 16%,transparent),transparent);
+  opacity:.42}
+:root:not([data-theme="dark"]) .sky .o2{
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--teal-live) 10%,transparent),transparent);
+  opacity:.22}
+:root:not([data-theme="dark"]) .sky .o3{
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--brand-gold) 10%,transparent),transparent);
+  opacity:.28}
+:root:not([data-theme="dark"]) .neon{opacity:.05}
+:root:not([data-theme="dark"]) .skyline{opacity:.16}
+
+/* Type architecture — Adaptify conveyance (tight display, quiet lede). */
+.shell[data-view="menu"] .hero h1,
+.shell[data-view="learn"] #vhead .vtx b,
+.shell[data-view="faq"] #vhead .vtx b,
+.shell[data-view="start"] #vhead .vtx b,
+.prodview .vhead .vtx b,
+.shell[data-view="tools"] #vhead .vtx b,
+.shell[data-view="earn"] #vhead .vtx b{
+  letter-spacing:var(--title-track)}
+.shell .lede,
+.shell .aca-lede,
+.vhead .vtx span,
+.prodview .vhead .vtx span,
+.mslede{
+  max-width:var(--lede-max)}
+.shell[data-view="menu"] .hero{padding-block:clamp(14px,3.5vw,22px) var(--sec-gap)}
+.shell[data-view="menu"] .hero h1{
+  font-weight:800;line-height:1.18}
+.shell[data-view="menu"] .hero p#hsub,
+.shell[data-view="menu"] .hero > p{
+  max-width:var(--lede-max);font-weight:500;line-height:1.45}
+
+/* Home portals — one composition: hairline raise, Share = gold left rail. */
+.shell[data-view="menu"] .htree{
+  display:grid;gap:6px;margin:var(--space-3) 0 var(--sec-gap)}
+.shell[data-view="menu"] .htree .hta:not(.htshare):not([data-k="share"]){
+  border-radius:0 !important;
+  border:1px solid var(--rule) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:none !important}
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta:not(.htshare):not([data-k="share"]),
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .htree .hta:not(.htshare):not([data-k="share"]){
+  background:var(--ink-raise) !important;
+  border-color:color-mix(in srgb,var(--rule) 88%,transparent) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 55%,transparent) inset !important}
+.shell[data-view="menu"] .htree .hta.htshare,
+.shell[data-view="menu"] .htree .hta[data-k="share"]{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--brand-gold) 42%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 7%,var(--ink-raise)) !important;
+  box-shadow:var(--rail-gold) !important;
+  min-height:48px}
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta.htshare,
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta[data-k="share"]{
+  border-color:color-mix(in srgb,var(--brand-gold) 55%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 11%,var(--ink-raise)) !important;
+  box-shadow:var(--rail-gold) !important}
+html[dir="rtl"] .shell[data-view="menu"] .htree .hta.htshare,
+html[dir="rtl"] .shell[data-view="menu"] .htree .hta[data-k="share"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold-deep) !important}
+html[dir="rtl"][data-theme="dark"] .shell[data-view="menu"] .htree .hta.htshare,
+html[dir="rtl"][data-theme="dark"] .shell[data-view="menu"] .htree .hta[data-k="share"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold) !important}
+.shell[data-view="menu"] .htree .hta.htshare .htn b,
+.shell[data-view="menu"] .htree .hta[data-k="share"] .htn b{
+  letter-spacing:var(--title-track)}
+
+/* Folder heads — shared Adaptify rhythm (type carries; stubs already killed). */
+.shell[data-view="start"] #vhead,
+.shell[data-view="learn"] #vhead,
+.shell[data-view="faq"] #vhead,
+.shell[data-view="tools"] #vhead,
+.shell[data-view="earn"] #vhead,
+.prodview .vhead{
+  margin:var(--folder-vhead-m);padding:var(--folder-vhead-p) 0 10px;
+  border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent)}
+html[data-theme="light"] .shell[data-view="start"] #vhead,
+html[data-theme="light"] .shell[data-view="learn"] #vhead,
+html[data-theme="light"] .shell[data-view="faq"] #vhead,
+html[data-theme="light"] .shell[data-view="tools"] #vhead,
+html[data-theme="light"] .shell[data-view="earn"] #vhead,
+html[data-theme="light"] .prodview .vhead,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #vhead,
+:root:not([data-theme="dark"]) .shell[data-view="learn"] #vhead,
+:root:not([data-theme="dark"]) .shell[data-view="faq"] #vhead,
+:root:not([data-theme="dark"]) .prodview .vhead{
+  border-bottom-color:color-mix(in srgb,var(--rule) 78%,transparent);
+  background:transparent}
+
+/* Products — light stage soul + multi-strategy shell hooks (empty until sourced). */
+.shell[data-view="prod"] .pgrid-corridor.pshelf,
+.prodview .pgrid-corridor.pshelf{
+  display:grid;gap:10px;margin-top:var(--space-3)}
+.shell[data-view="prod"] .pcard,
+.prodview .pcard{
+  border-radius:0 !important;
+  border:1px solid var(--rule) !important;
+  background:var(--ink-raise) !important;
+  box-shadow:none !important}
+html[data-theme="light"] .shell[data-view="prod"] .pcard,
+html[data-theme="light"] .prodview .pcard,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pcard,
+:root:not([data-theme="dark"]) .prodview .pcard{
+  background:var(--ink-raise) !important;
+  box-shadow:var(--panel-shadow) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important}
+.shell[data-view="prod"] .pcard.pfeat,
+.prodview .pcard.pfeat{
+  box-shadow:var(--rail-gold) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 40%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 5%,var(--ink-raise)) !important}
+:root[data-theme="dark"] .shell[data-view="prod"] .pcard.pfeat,
+:root[data-theme="dark"] .prodview .pcard.pfeat{
+  background:color-mix(in srgb,var(--brand-gold) 8%,var(--ink-raise)) !important}
+/* Hook slots for future Silver/BTC strategy shells — invisible until markup lands. */
+.prodview [data-strategy],
+.shell[data-view="prod"] [data-strategy]{
+  display:grid;gap:8px;padding:12px 2px;
+  border-top:1px solid color-mix(in srgb,var(--rule) 65%,transparent)}
+.prodview [data-strategy]:empty,
+.shell[data-view="prod"] [data-strategy]:empty{display:none}
+
+/* Academy / Ask light — corridor lists on solid raise, not pale cards. */
+html[data-theme="light"] #learn-list > details,
+:root:not([data-theme="dark"]) #learn-list > details,
+html[data-theme="light"] .shell[data-view="faq"] .qa,
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa{
+  background:transparent !important;
+  border:0 !important;border-bottom:1px solid color-mix(in srgb,var(--rule) 72%,transparent) !important;
+  border-radius:0 !important;box-shadow:none !important}
+html[data-theme="light"] .shell[data-view="faq"] .qa > summary,
+html[data-theme="light"] #learn-list > details > summary,
+:root:not([data-theme="dark"]) .shell[data-view="faq"] .qa > summary,
+:root:not([data-theme="dark"]) #learn-list > details > summary{
+  color:var(--chalk) !important}
+
+/* Start corridor light — calm paper, green primary unchanged. */
+html[data-theme="light"] .shell[data-view="start"] #s-guide,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #s-guide{
+  background:transparent}
+html[data-theme="light"] .shell[data-view="start"] #guide > li.current,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li.current{
+  background:var(--ink-raise) !important;
+  border:1px solid color-mix(in srgb,var(--rule) 80%,transparent) !important;
+  border-radius:0 !important;
+  box-shadow:var(--panel-shadow) !important}
+
+/* More sheet — Adaptify calm panel on light. */
+html[data-theme="light"] .mspanel,
+:root:not([data-theme="dark"]) .mspanel{
+  background:var(--ink-raise) !important;
+  border:1px solid color-mix(in srgb,var(--rule) 80%,transparent) !important;
+  border-radius:0 !important;
+  box-shadow:var(--panel-shadow) !important}
+.mspanel .mstitle{
+  letter-spacing:var(--title-track)}
+.msb{
+  border-radius:0 !important}
+html[data-theme="light"] .msb,
+:root:not([data-theme="dark"]) .msb{
+  background:transparent !important}
+
+/* Mast + tab seal — coherent chrome on light (no washed strip). */
+html[data-theme="light"] .mast,
+:root:not([data-theme="dark"]) .mast{
+  background:color-mix(in srgb,var(--ink) 72%,var(--ink-raise)) !important;
+  border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent)}
+html[data-theme="light"] .tabbar,
+:root:not([data-theme="dark"]) .tabbar{
+  background:color-mix(in srgb,var(--ink-raise) 88%,var(--ink)) !important;
+  border-top:1px solid color-mix(in srgb,var(--rule) 65%,transparent) !important;
+  box-shadow:0 -10px 24px -16px rgba(16,32,48,.2) !important}
+
+/* CTA calm — primary jet/green already; quiet secondary doors stay hairline. */
+html[data-theme="light"] .shell[data-view="menu"] #notice-none .slab.reg,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] #notice-none .slab.reg{
+  box-shadow:var(--panel-shadow) !important}
+
+/* Academy keyword dump → Adaptify calm (lede + numbered lessons carry the path). */
+.shell[data-view="learn"] #aca-path{
+  display:none !important}
+
+/* Beat AIM-252 light Share wash — rail + raise win (measured AIM-298). */
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta.htshare,
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta[data-k="share"],
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .htree .hta.htshare,
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .htree .hta[data-k="share"]{
+  border-color:color-mix(in srgb,var(--brand-gold) 48%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 8%,var(--ink-raise)) !important;
+  box-shadow:var(--rail-gold) !important}
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta:not(.htshare):not([data-k="share"]),
+:root:not([data-theme="dark"]) .shell[data-view="menu"] .htree .hta:not(.htshare):not([data-k="share"]){
+  background:var(--ink-raise) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 50%,transparent) inset !important}
+
+/* Products featured — beat AIM-293 flat ink; Adaptify accent rail + raise on light. */
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+html[data-theme="light"] .prodview .pgrid-corridor.pshelf > .pcard.pfeat,
+:root:not([data-theme="dark"]) .prodview .pgrid-corridor.pshelf > .pcard.pfeat{
+  background:color-mix(in srgb,var(--brand-gold) 6%,var(--ink-raise)) !important;
+  border-block:1px solid color-mix(in srgb,var(--rule) 80%,transparent) !important;
+  border-inline:0 !important;
+  box-shadow:var(--rail-gold) !important;
+  padding-inline-start:10px !important}
+html[dir="rtl"][data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+html[dir="rtl"]:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pfeat,
+html[dir="rtl"][data-theme="light"] .prodview .pgrid-corridor.pshelf > .pcard.pfeat,
+html[dir="rtl"]:not([data-theme="dark"]) .prodview .pgrid-corridor.pshelf > .pcard.pfeat{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold-deep) !important;
+  padding-inline-start:2px !important;padding-inline-end:10px !important}
+/* Light Products stage — raise under Sonic (not flat mist wash). */
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf > .pcard.pstep{
+  background:var(--ink-raise) !important}
+html[data-theme="light"] .shell[data-view="prod"] .pgrid-corridor.pshelf .pd,
+:root:not([data-theme="dark"]) .shell[data-view="prod"] .pgrid-corridor.pshelf .pd{
+  color:#101820 !important}
 </style>
 </head>
 <body>
