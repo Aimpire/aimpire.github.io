@@ -10394,6 +10394,158 @@ html[dir="rtl"][data-theme="dark"] .mspanel .msb[data-k="share"]{
 .mspanel .mgruppe::before{
   content:"";flex:0 0 10px;height:2px;border-radius:1px;
   background:var(--brand-gold,#E8B84B);opacity:.9}
+
+/* =============================================================================
+   AIM-313 — Phase 5 cont.: Start corridor + Tools Nesté craft (live hub).
+   After Ask/More AIM-312: restore Nesté yellow-rule under Start sticky #vhead
+   (DS: soft gold sticky rule OK) + Tools folder #vhead. Pure brand-gold —
+   not gold→teal stub. Calm hierarchy · chalk secondary · tool-sharp inputs.
+   KEEP path-green #16C784 stegreg / Element go. Never #379. Never Products.
+   ============================================================================= */
+
+/* Start — Nesté soft gold sticky rule (overrides AIM-296 stub-kill). */
+.shell[data-view="start"] #vhead .vtx b::after{
+  content:"" !important;display:block !important;
+  width:2.6rem !important;max-width:2.6rem;height:3.5px !important;
+  margin-top:10px !important;margin-inline-end:auto;border-radius:2px;
+  background:var(--brand-gold,#E8B84B) !important;
+  opacity:1 !important}
+html[dir="rtl"] .shell[data-view="start"] #vhead .vtx b::after{
+  margin-inline-start:auto;margin-inline-end:0}
+.shell[data-view="start"] #vhead .vtx b{
+  font:900 var(--fs-folder-sticky,1.55rem)/var(--lh-display) "Archivo",var(--display) !important;
+  font-stretch:88%;letter-spacing:-.02em;color:var(--chalk);max-width:18ch}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="start"] #vhead .vtx b{
+  font-family:var(--face) !important;font-stretch:normal;
+  font-size:1.32rem !important;line-height:1.45 !important;max-width:none}
+.shell[data-view="start"] #vhead{
+  background:var(--ink) !important;
+  border-bottom:1px solid color-mix(in srgb,var(--brand-gold) 32%,var(--rule)) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html[data-theme="light"] .shell[data-view="start"] #vhead,
+html.fx .shell[data-view="start"] #vhead{
+  background:var(--ink) !important;
+  border-bottom-color:color-mix(in srgb,var(--brand-gold-deep) 36%,var(--rule)) !important}
+.shell[data-view="start"] #vhead .vtx span,
+.shell[data-view="start"] #guide-lede{
+  max-width:var(--lede-max,36ch);color:var(--chalk-dim)}
+/* Watch setup — chalk secondary door (not a second primary). */
+.shell[data-view="start"] .setupvids-tog,
+html[data-theme="light"] .shell[data-view="start"] .setupvids-tog,
+:root:not([data-theme="dark"]) .shell[data-view="start"] .setupvids-tog{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  background:transparent !important;
+  color:var(--chalk) !important;
+  box-shadow:none !important;
+  font:650 .9rem/1.35 var(--face) !important}
+:root[data-theme="dark"] .shell[data-view="start"] .setupvids-tog{
+  background:transparent !important;box-shadow:none !important}
+/* Phase rail current — quiet teal live (progress), not path-green CTA. */
+.shell[data-view="start"] #s-guide .shpath li.nu .e{
+  background:color-mix(in srgb,var(--teal-live) 22%,transparent) !important;
+  color:var(--chalk) !important;
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal-live) 45%,var(--rule))}
+.shell[data-view="start"] #s-guide .shpath li.nu .t{
+  color:var(--teal-ink,#0B8F84) !important;font-weight:750}
+:root[data-theme="dark"] .shell[data-view="start"] #s-guide .shpath li.nu .t{
+  color:var(--teal-live) !important}
+.shell[data-view="start"] #s-guide .shpath .e{
+  border-radius:0 !important}
+/* Current step — hairline raise; green stegreg untouched below. */
+.shell[data-view="start"] #guide > li.current,
+html[data-theme="light"] .shell[data-view="start"] #guide > li.current,
+:root:not([data-theme="dark"]) .shell[data-view="start"] #guide > li.current{
+  background:color-mix(in srgb,var(--ink-raise) 70%,transparent) !important;
+  border:0 !important;border-radius:0 !important;
+  border-block:1px solid var(--rule) !important;
+  box-shadow:none !important}
+.shell[data-view="start"] #guide > li.current > h3{
+  font:750 1.08rem/1.3 "Archivo",var(--display);letter-spacing:var(--title-track,-.015em)}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="start"] #guide > li.current > h3{font-family:var(--face)}
+/* Risk whisper — quiet footnote energy (Nesté). */
+.shell[data-view="start"] #s-guide .warn,
+.shell[data-view="start"] .warn{
+  border-radius:0 !important;
+  background:transparent !important;
+  border:0 !important;border-inline-start:2px solid color-mix(in srgb,var(--tap,#C0392B) 55%,var(--rule)) !important;
+  box-shadow:none !important;
+  padding-inline-start:10px !important;
+  color:var(--chalk-dim) !important;font:500 .82rem/1.4 var(--face) !important}
+/* HARD KEEP — path-green stegreg / Element go (do not restyle fill). */
+.shell[data-view="start"] #guide .stegreg.slab.reg,
+.shell[data-view="start"] #guide > li.current .stegreg.slab.reg{
+  background:#16C784 !important;
+  background-image:none !important;
+  color:#fff !important}
+
+/* Tools — Nesté folder gold tick (overrides AIM-297 stub-kill). */
+.shell[data-view="tools"] #vhead .vtx b::after{
+  content:"" !important;display:block !important;
+  width:2.6rem !important;max-width:2.6rem;height:3.5px !important;
+  margin-top:10px !important;margin-inline-end:auto;border-radius:2px;
+  background:var(--brand-gold,#E8B84B) !important;
+  opacity:1 !important}
+html[dir="rtl"] .shell[data-view="tools"] #vhead .vtx b::after{
+  margin-inline-start:auto;margin-inline-end:0}
+.shell[data-view="tools"] #vhead .vtx b{
+  font:900 clamp(1.45rem,6.4vw,1.85rem)/var(--lh-display) "Archivo",var(--display) !important;
+  font-stretch:88%;letter-spacing:-.02em;color:var(--chalk);max-width:14ch}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="tools"] #vhead .vtx b{
+  font-family:var(--face) !important;font-stretch:normal;
+  font-size:clamp(1.28rem,5.8vw,1.5rem) !important;line-height:1.45 !important;max-width:none}
+.shell[data-view="tools"] #vhead .vtx span{
+  margin-top:8px;max-width:var(--lede-max,36ch);
+  font:500 .9rem/1.45 var(--face);color:var(--chalk-dim)}
+.shell[data-view="tools"] #vhead{
+  margin:4px 0 10px;padding:2px 0 6px;
+  border-bottom:1px solid color-mix(in srgb,var(--brand-gold) 22%,var(--rule))}
+/* Tools jump — keep jet selected; hairline unselected (AIM-303). */
+.shell[data-view="tools"] .jump button,
+.shell[data-view="tools"] .topbar .jump button{
+  border-radius:0 !important}
+/* Tool-sharp inputs / panels — --r-tool, tabular calm (no SaaS card souk). */
+.shell[data-view="tools"] input:not([type="checkbox"]):not([type="radio"]),
+.shell[data-view="tools"] select,
+.shell[data-view="tools"] textarea,
+.shell[data-view="tools"] .cin,
+.shell[data-view="tools"] .psinst,
+.shell[data-view="tools"] .sess,
+.shell[data-view="tools"] .mkrow{
+  border-radius:var(--r-tool,12px) !important}
+.shell[data-view="tools"] .sec > h2,
+.shell[data-view="tools"] #s-growth .grh{
+  font:750 .95rem/1.3 "Archivo",var(--display);letter-spacing:var(--title-track,-.01em);
+  color:var(--chalk)}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="tools"] .sec > h2,
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="tools"] #s-growth .grh{font-family:var(--face)}
+.shell[data-view="tools"] .sec > h2::after,
+.shell[data-view="tools"] #s-growth .grh::after{
+  content:"";display:block;width:1.4rem;height:2px;margin-top:8px;border-radius:1px;
+  background:color-mix(in srgb,var(--brand-gold) 70%,transparent)}
+html[dir="rtl"] .shell[data-view="tools"] .sec > h2::after,
+html[dir="rtl"] .shell[data-view="tools"] #s-growth .grh::after{margin-inline-start:auto}
+/* Apps / toolkit doors — chalk hairline (already AIM-303); ensure no teal wash. */
+.shell[data-view="tools"][data-tab="toolkit"] .apps a,
+.shell[data-view="tools"] #s-apps .apps a{
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important}
+@media (prefers-reduced-motion:no-preference){
+  .shell[data-view="start"] #vhead .vtx b::after,
+  .shell[data-view="tools"] #vhead .vtx b::after{
+    animation:brandTickAca .55s .08s cubic-bezier(.2,.7,.3,1) both !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .shell[data-view="start"] #vhead .vtx b::after,
+  .shell[data-view="tools"] #vhead .vtx b::after{animation:none !important;width:2.6rem !important}
+}
 </style>
 </head>
 <body>
