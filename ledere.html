@@ -9754,6 +9754,78 @@ html[data-theme="light"] .shell[data-view="tools"] .topbar .jump button[aria-sel
 /* Hours now-line — no teal glow wallpaper. */
 .shell[data-view="tools"][data-tab="hours"] .ssbar .nowl{
   box-shadow:none !important}
+
+/* =============================================================================
+   AIM-304 — Home linktree › + Products Tools door (continuous after #514).
+   AIM-291 left teal 28×28 squares on portal chevrons + ptools door. Restyle to
+   chalk hairline doors (Ask/More language). Share keeps gold chip (earned).
+   B-049 pills · green stegreg · never #379.
+   ============================================================================= */
+.prodview .ptools-door .pdoor-go,
+.shell[data-view="prod"] .ptools-door .pdoor-go,
+.htree .htg,
+.shell[data-view="menu"] .htree .htg,
+html[data-theme="light"] .prodview .ptools-door .pdoor-go,
+html[data-theme="light"] .shell[data-view="prod"] .ptools-door .pdoor-go,
+html[data-theme="light"] .shell[data-view="menu"] .htree .htg{
+  display:grid !important;place-items:center !important;
+  box-sizing:border-box !important;
+  width:28px !important;height:28px !important;
+  min-width:28px !important;min-height:28px !important;
+  flex:0 0 28px !important;
+  border:1px solid color-mix(in srgb,var(--rule) 92%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:var(--ink-raise) !important;
+  color:var(--chalk) !important;
+  font:650 1.05rem/1 var(--face) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 40%,transparent) inset !important;
+  opacity:1 !important}
+:root[data-theme="dark"] .prodview .ptools-door .pdoor-go,
+:root[data-theme="dark"] .shell[data-view="prod"] .ptools-door .pdoor-go,
+:root[data-theme="dark"] .htree .htg,
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .htg,
+html[data-theme="dark"] .prodview .ptools-door .pdoor-go,
+html[data-theme="dark"] .shell[data-view="prod"] .ptools-door .pdoor-go,
+html[data-theme="dark"] .shell[data-view="menu"] .htree .htg{
+  background:color-mix(in srgb,var(--ink-raise) 88%,transparent) !important;
+  border-color:color-mix(in srgb,var(--rule) 85%,transparent) !important;
+  color:var(--chalk) !important;
+  box-shadow:none !important}
+.prodview .ptools-door:hover .pdoor-go,
+.prodview .ptools-door:focus-visible .pdoor-go,
+.shell[data-view="prod"] .ptools-door:hover .pdoor-go,
+.shell[data-view="prod"] .ptools-door:focus-visible .pdoor-go,
+.htree .hta:hover .htg,
+.htree .hta:focus-visible .htg,
+.shell[data-view="menu"] .htree .hta:hover .htg,
+.shell[data-view="menu"] .htree .hta:focus-visible .htg,
+html[data-theme="light"] .prodview .ptools-door:hover .pdoor-go,
+html[data-theme="light"] .shell[data-view="prod"] .ptools-door:hover .pdoor-go,
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta:hover .htg{
+  background:color-mix(in srgb,var(--brand-gold) 8%,var(--ink-raise)) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 40%,var(--rule)) !important;
+  color:var(--chalk) !important}
+/* Share portal — gold chip stays (Home Share language). Square → chalk square + gold. */
+.shell[data-view="menu"] .htree .hta.htshare .htg,
+.shell[data-view="menu"] .htree .hta[data-k="share"] .htg,
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta.htshare .htg,
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta[data-k="share"] .htg,
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta.htshare .htg,
+html[data-theme="light"] .shell[data-view="menu"] .htree .hta[data-k="share"] .htg{
+  border-radius:0 !important;
+  border:1px solid color-mix(in srgb,var(--brand-gold) 48%,var(--rule)) !important;
+  background:color-mix(in srgb,var(--brand-gold) 10%,var(--ink-raise)) !important;
+  color:var(--brand-gold) !important;
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 35%,transparent) inset !important}
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta.htshare .htg,
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .hta[data-k="share"] .htg{
+  box-shadow:none !important;
+  background:color-mix(in srgb,var(--brand-gold) 14%,var(--ink-raise)) !important}
+/* Quiet older teal › leftovers on Home portals. */
+.shell[data-view="menu"] .htree .htg{
+  color:var(--chalk) !important}
+:root[data-theme="dark"] .shell[data-view="menu"] .htree .htg{
+  color:var(--chalk) !important}
 </style>
 </head>
 <body>
