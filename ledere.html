@@ -10241,6 +10241,159 @@ html[dir="rtl"] .shell[data-view="menu"] #notice-none .foyer-sec#nn-chat::after{
 .shell[data-view="menu"] #home-tree .htree-more > summary.htree-more-sum:focus-visible{
   color:var(--chalk);outline:none}
 .shell[data-view="menu"] #home-tree .htree-more .hta{display:flex !important}
+
+/* =============================================================================
+   AIM-312 — Phase 5: Ask + More Nesté craft (live hub).
+   After Home AIM-311: next weakest = Ask FAQ + More sheet inners.
+   Nesté language (not Ghar/Mazeed clone): short pure brand-gold tick under
+   folder title · chalk doors · gold rail only on Invite/Share · calm open.
+   Overrides AIM-297 stub-kill for faq/mstitle only (pure gold, not gold→teal).
+   Keep AIM-302 chalk chips · B-049 pills · path-green Start · never #379.
+   ============================================================================= */
+
+/* Ask — Nesté yellow-rule energy under #vhead (pure gold, not gradient stub). */
+.shell[data-view="faq"] #vhead .vtx b::after{
+  content:"" !important;display:block !important;
+  width:2.6rem !important;max-width:2.6rem;height:3.5px !important;
+  margin-top:10px !important;margin-inline-end:auto;border-radius:2px;
+  background:var(--brand-gold,#E8B84B) !important;
+  opacity:1 !important;animation:none !important}
+html[dir="rtl"] .shell[data-view="faq"] #vhead .vtx b::after{
+  margin-inline-start:auto;margin-inline-end:0}
+.shell[data-view="faq"] #vhead .vtx b{
+  font:900 clamp(1.55rem,6.8vw,1.95rem)/var(--lh-display) "Archivo",var(--display) !important;
+  font-stretch:88%;letter-spacing:-.02em;color:var(--chalk);max-width:16ch}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"])
+  .shell[data-view="faq"] #vhead .vtx b{
+  font-family:var(--face) !important;font-stretch:normal;
+  font-size:clamp(1.32rem,6vw,1.6rem) !important;line-height:1.45 !important;max-width:none}
+.shell[data-view="faq"] #vhead .vtx span{
+  margin-top:8px;max-width:var(--lede-max,36ch);
+  font:500 .9rem/1.45 var(--face);color:var(--chalk-dim)}
+/* Ask chalk doors — quiet chevron energy; open = hairline gold rail only. */
+.shell[data-view="faq"] .qa > summary::after{
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--chalk-dim) !important;
+  font:600 1.05rem/1 var(--face) !important;
+  box-shadow:none !important}
+:root[data-theme="dark"] .shell[data-view="faq"] .qa > summary::after{
+  background:transparent !important;
+  border-color:color-mix(in srgb,var(--rule) 80%,transparent) !important;
+  color:var(--chalk-dim) !important}
+.shell[data-view="faq"] .qa[open] > summary{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 var(--brand-gold-deep,var(--brand-gold)) !important}
+:root[data-theme="dark"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset 3px 0 0 0 var(--brand-gold,#E8B84B) !important}
+html[dir="rtl"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold-deep,var(--brand-gold)) !important}
+html[dir="rtl"][data-theme="dark"] .shell[data-view="faq"] .qa[open] > summary{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold,#E8B84B) !important}
+.shell[data-view="faq"] .qa[open] > summary::after{
+  content:"\2212" !important;
+  color:var(--chalk) !important;
+  background:transparent !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 48%,var(--rule)) !important}
+.shell[data-view="faq"] .qa > summary:hover,
+.shell[data-view="faq"] .qa > summary:focus-visible{
+  background:color-mix(in srgb,var(--ink-raise) 40%,transparent) !important}
+.shell[data-view="faq"] #faq-q:focus{
+  border-bottom-color:color-mix(in srgb,var(--brand-gold) 55%,var(--rule)) !important}
+@media (prefers-reduced-motion:no-preference){
+  .shell[data-view="faq"] #vhead .vtx b::after{
+    animation:brandTickAca .55s .08s cubic-bezier(.2,.7,.3,1) both !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .shell[data-view="faq"] #vhead .vtx b::after{animation:none !important;width:2.6rem !important}
+}
+
+/* More sheet — Nesté Mazeed language: gold tick title · chalk rows · gold Invite/Share. */
+.mspanel .mstitle{
+  margin:0 0 12px !important;
+  font:900 1.45rem/1.15 "Archivo",var(--display) !important;
+  font-stretch:88%;letter-spacing:-.02em;color:var(--chalk)}
+.mspanel .mstitle::after{
+  content:"" !important;display:block !important;
+  width:2.6rem !important;max-width:2.6rem;height:3.5px !important;
+  margin-top:10px !important;margin-inline-end:auto;border-radius:2px;
+  background:var(--brand-gold,#E8B84B) !important;
+  opacity:1 !important}
+html[dir="rtl"] .mspanel .mstitle::after{
+  margin-inline-start:auto;margin-inline-end:0}
+html:is([data-font="deva"],[data-font="nastaliq"],[data-font="naskh"]) .mspanel .mstitle{
+  font-family:var(--face) !important;font-stretch:normal;
+  font-size:1.25rem !important;line-height:1.4 !important}
+.mspanel .mslede{
+  margin:0 0 14px;max-width:var(--lede-max,36ch);
+  font:500 .9rem/1.45 var(--face);color:var(--chalk-dim)}
+/* Theme segment — quiet jet press (secondary), not teal wallpaper. */
+.mspanel .mstema{
+  border-radius:0 !important;overflow:hidden;
+  border:1px solid var(--rule) !important;
+  background:transparent !important;box-shadow:none !important;
+  margin:0 0 12px;padding:0}
+.mspanel .mstema button[aria-pressed="true"]{
+  color:var(--jet-on,#F4F7FB) !important;
+  background:var(--jet,#0B1220) !important}
+/* Chalk door chips on More rows. */
+.mersheet .msb .msg,
+.mspanel .msb .msg{
+  border:1px solid color-mix(in srgb,var(--rule) 88%,var(--chalk)) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--chalk-dim) !important;
+  box-shadow:none !important}
+:root[data-theme="dark"] .mersheet .msb .msg,
+:root[data-theme="dark"] .mspanel .msb .msg{
+  background:transparent !important;
+  border-color:color-mix(in srgb,var(--rule) 80%,transparent) !important;
+  color:var(--chalk-dim) !important}
+/* Invite + Share earn gold rail (design system Ask/More matrix). */
+.mersheet .msb[data-k="ib"],
+.mersheet .msb[data-k="share"],
+.mspanel .msb[data-k="ib"],
+.mspanel .msb[data-k="share"]{
+  border-radius:0 !important;
+  border:0 !important;
+  border-bottom:1px solid var(--rule) !important;
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 var(--brand-gold-deep,var(--brand-gold)) !important;
+  padding-inline-start:12px !important;
+  margin:0 !important}
+:root[data-theme="dark"] .mersheet .msb[data-k="ib"],
+:root[data-theme="dark"] .mersheet .msb[data-k="share"],
+:root[data-theme="dark"] .mspanel .msb[data-k="ib"],
+:root[data-theme="dark"] .mspanel .msb[data-k="share"]{
+  background:transparent !important;
+  box-shadow:inset 3px 0 0 0 var(--brand-gold,#E8B84B) !important}
+html[dir="rtl"] .mersheet .msb[data-k="ib"],
+html[dir="rtl"] .mersheet .msb[data-k="share"],
+html[dir="rtl"] .mspanel .msb[data-k="ib"],
+html[dir="rtl"] .mspanel .msb[data-k="share"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold-deep,var(--brand-gold)) !important}
+html[dir="rtl"][data-theme="dark"] .mersheet .msb[data-k="ib"],
+html[dir="rtl"][data-theme="dark"] .mersheet .msb[data-k="share"],
+html[dir="rtl"][data-theme="dark"] .mspanel .msb[data-k="ib"],
+html[dir="rtl"][data-theme="dark"] .mspanel .msb[data-k="share"]{
+  box-shadow:inset -3px 0 0 0 var(--brand-gold,#E8B84B) !important}
+.mersheet .msb[data-k="ib"] .mst,
+.mersheet .msb[data-k="share"] .mst,
+.mspanel .msb[data-k="ib"] .mst,
+.mspanel .msb[data-k="share"] .mst{
+  font-weight:750;letter-spacing:var(--title-track,-.01em);color:var(--chalk)}
+.mersheet .msb[data-k="ib"] .msg,
+.mersheet .msb[data-k="share"] .msg,
+.mspanel .msb[data-k="ib"] .msg,
+.mspanel .msb[data-k="share"] .msg{
+  color:var(--chalk) !important;
+  border-color:color-mix(in srgb,var(--brand-gold) 48%,var(--rule)) !important;
+  background:transparent !important}
+/* Group labels — micro Archivo + short gold tick (Nesté section grammar). */
+.mspanel .mgruppe::before{
+  content:"";flex:0 0 10px;height:2px;border-radius:1px;
+  background:var(--brand-gold,#E8B84B);opacity:.9}
 </style>
 </head>
 <body>
