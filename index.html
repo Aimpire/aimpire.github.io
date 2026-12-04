@@ -2703,22 +2703,76 @@ html.portaapen.iabvis #port .prows > :last-child{margin-bottom:auto}
   #port.inn .prow.bort{opacity:0}
   #port .psplit{animation:psplit .4s cubic-bezier(.2,.8,.3,1)}
 }
-#port.tema{padding:0}
-#port.tema .ptop{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline:0;z-index:2}
-#port.tema .ptop img{visibility:hidden}
-#port.tema::before{display:none}
-#port.tema .prows{padding:0;justify-content:stretch}
-#port .pth{flex:1;display:flex;align-items:flex-end;padding:0 26px 7vh;border:0;cursor:pointer;color:inherit;font:inherit;position:relative;
-  -webkit-tap-highlight-color:transparent;transition:flex .35s cubic-bezier(.2,.8,.3,1)}
-#port .pth.light{background:#FBFAFD;color:#14101C;align-items:flex-end}
-#port .pth.dark{background:#07070A;color:#F4F2F7;align-items:flex-start;padding:7vh 26px 0}
-#port .pth .pg{font-size:clamp(2.6rem,13vw,4rem)}
-#port .pth.light{flex-direction:column;justify-content:flex-end;align-items:flex-start}
-#port .pth .pq{font:600 .9rem/1.3 var(--face);color:#4D4858;margin-bottom:6px}
-#port .pth::after{content:"";position:absolute;inset-inline-start:26px;height:3px;width:0;background:linear-gradient(90deg,#15D8C4,#1B4FD8,#C21FBF);transition:width .38s cubic-bezier(.2,.8,.3,1)}
-#port .pth.light::after{bottom:calc(7vh - 12px)}#port .pth.dark::after{top:calc(7vh + 4.6rem)}
-#port .pth.valgt{flex:1.6}#port .pth.valgt::after,#port .pth:hover::after{width:40%}
-#port.tema .px{color:#4D4858}
+/* AIM-322 craft: Nesté foyer / Adaptify calm — not crude full-bleed white|black split
+   (founder 4.12 shot). Same marine studio as språkport; one title + gold tick + two
+   quiet preview tiles. Easy Light|Dark. Never #379. */
+#port.tema{padding:max(18px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom))}
+#port.tema .ptop{position:relative;z-index:2;padding:0 22px}
+#port.tema .ptop img{visibility:visible}
+#port.tema::before{display:block}
+#port.tema .pline{opacity:.35}
+#port.tema .prows{
+  padding:8px 22px 2vh;justify-content:center;gap:0;
+  display:flex;flex-direction:column;align-items:stretch;max-width:420px;width:100%;
+  margin-inline:auto;box-sizing:border-box}
+#port .ptema-h{position:relative;z-index:2;margin:10px 0 22px;text-align:start;direction:ltr}
+#port .ptema-t{
+  margin:0;font:750 clamp(1.35rem,5.2vw,1.75rem)/1.25 "Archivo",var(--display);
+  letter-spacing:var(--title-track,-.02em);color:#F4F2F7;max-width:18ch;unicode-bidi:plaintext}
+#port .ptema-t::after{
+  content:"";display:block;width:2.6rem;height:3.5px;margin-top:10px;border-radius:2px;
+  background:var(--brand-gold,#E8B84B)}
+#port .ptema-b{
+  margin:12px 0 0;max-width:34ch;font:500 .86rem/1.4 var(--face);color:rgba(244,242,247,.62);
+  unicode-bidi:plaintext}
+#port .ptema-row{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;
+  direction:ltr} /* Light left · Dark right even after ur/ar setLang */
+#port .pth{
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
+  margin:0;padding:10px 10px 12px;border:1px solid rgba(244,242,247,.12);
+  border-radius:14px;background:rgba(14,21,34,.55);color:#F4F2F7;
+  font:inherit;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 14px 28px -18px rgba(0,0,0,.55);
+  transition:border-color .22s ease,transform .18s ease,box-shadow .22s ease,background .22s ease}
+#port .pth:hover,#port .pth:focus-visible{
+  border-color:rgba(232,184,75,.45);outline:none;
+  box-shadow:0 16px 32px -16px rgba(0,0,0,.6),0 0 0 1px rgba(232,184,75,.18)}
+#port .pth:active{transform:scale(.985)}
+#port .pth.valgt{
+  border-color:rgba(232,184,75,.7);
+  box-shadow:0 16px 32px -14px rgba(0,0,0,.65),inset 0 0 0 1px rgba(232,184,75,.35)}
+#port .pth-pv{
+  position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;min-height:112px;
+  border-radius:10px;border:1px solid rgba(127,127,127,.22)}
+#port .pth.light .pth-pv{
+  background:linear-gradient(180deg,#C9D5E4 0%,#E2EAF2 55%,#D5E0EB 100%)}
+#port .pth.dark .pth-pv{
+  background:linear-gradient(180deg,#0B1221 0%,#070B14 55%,#0E1522 100%)}
+#port .pth-pv .pth-bar{
+  position:absolute;inset-inline:8%;top:10%;height:7px;border-radius:999px;opacity:.9}
+#port .pth-pv .pth-bar:nth-child(2){top:22%;width:62%;opacity:.5}
+#port .pth-pv .pth-bar:nth-child(3){top:34%;width:48%;opacity:.35}
+#port .pth.light .pth-pv .pth-bar{background:#101820;left:8%;right:auto}
+#port .pth.dark .pth-pv .pth-bar{background:#F4F2F7;left:8%;right:auto}
+#port .pth-pv .pth-cta{
+  position:absolute;inset-inline:8%;bottom:12%;height:14px;width:42%;border-radius:999px;
+  background:linear-gradient(90deg,#15D8C4,#1B4FD8,#C21FBF)}
+#port .pth .pg{
+  font:750 .95rem/1.2 "Archivo",var(--display);letter-spacing:var(--title-track,-.015em);
+  color:#F4F2F7;padding-inline:2px;unicode-bidi:plaintext}
+#port .pth .pq{display:none} /* title lives in .ptema-h */
+#port .pth::after{
+  content:"";display:block;width:0;height:3px;margin:2px 2px 0;border-radius:2px;
+  background:var(--brand-gold,#E8B84B);transition:width .28s cubic-bezier(.2,.8,.3,1)}
+#port .pth:hover::after,#port .pth:focus-visible::after,#port .pth.valgt::after{width:2.2rem}
+#port.tema .px{color:rgba(244,242,247,.55)}
+@media (prefers-reduced-motion:no-preference){
+  #port.tema .ptema-h{animation:psplit .4s cubic-bezier(.2,.8,.3,1)}
+  #port.tema .pth{opacity:0;transform:translateY(8px);
+    animation:ptemaIn .45s cubic-bezier(.2,.8,.3,1) calc(var(--i) * 70ms + 80ms) forwards}
+}
+@keyframes ptemaIn{to{opacity:1;transform:none}}
 @keyframes psplit{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 #tema .tt{display:flex;align-items:center;gap:8px;margin:0 0 4px}
 #tema h3{margin:0;font-size:1.1rem}
@@ -5321,10 +5375,9 @@ html[data-theme="light"] .shell[data-view="faq"] #faq-q{
   padding:12px 2px !important;margin:8px 0 12px !important}
 .wotd .we{display:none}   /* book emoji tell */
 
-/* Remaining violet preview ink (#FBFAFD) → neutral studio paper. */
-#port .pth.light{background:#F7F8FA !important;color:#12141A}
-#tema .pv.l{background:#F7F8FA !important}
-#tema .pv.l i{background:#12141A}
+/* Bottom-sheet #tema previews — neutral studio paper (port.tema tiles use Nesté craft above). */
+#tema .pv.l{background:#E2EAF2 !important}
+#tema .pv.l i{background:#101820}
 
 /* No card-lift hover (premium SaaS tell). */
 @media (hover:hover) and (pointer:fine){
@@ -10981,6 +11034,6 @@ try{ if((navigator.hardwareConcurrency || 2) >= 4 && (!navigator.deviceMemory ||
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Aimpire" hidden><i class="tbprog" id="tbprog" aria-hidden="true"><b></b></i><div class="tbrow" id="tbrow"></div></nav>
 
-<script src="app-m.f82d177a78.js" defer></script>
+<script src="app-m.6cd6ec342f.js" defer></script>
 </body>
 </html>
